@@ -15,8 +15,8 @@ On 14 February 1990 Voyager 1 photographed Earth from 40.48 AU as part of the So
 resulting colour composite, the Pale Blue Dot, is one of the most widely reproduced images in astronomy, yet several
 of its basic facts are quoted inconsistently. We re-analyse the three raw narrow-angle frames from the NASA Planetary
 Data System together with NAIF SPICE geometry and answer four questions. (1) **Appearance.** Earth was seen at a
-phase angle of 82.54°, so 56.5 % of its disk was sunlit: a slightly gibbous "half Earth", not the crescent described
-in NASA's caption. Its disk was 0.231 pixel across. We render its appearance from the exact geometry and the real
+phase angle of 82.54°, so 56.5 % of its disk was sunlit: a slightly gibbous "half Earth", as JPL Horizons also reports, not the
+crescent described in the 1990 press caption. Its disk was 0.231 pixel across. We render its appearance from the exact geometry and the real
 cloud field of that hour. (2) **Centre point.** The sub-spacecraft point at the first (violet) exposure was
 11.31° N, 116.09° E (geodetic), in the South China Sea west of Palawan, at 06:42 local solar time. The light recorded
 left Earth on 13 February 1990 at 23:11:55 UTC. (3) **Light.** Earth is detected in each frame at a photometric
@@ -350,11 +350,15 @@ basis for all probabilities. The reports are published with the repository.
 
 | Commonly quoted | This analysis | Source of the claim |
 |---|---|---|
-| Earth appears "as a crescent only 0.12 pixel in size" | Phase angle 82.5°, 56.5 % of the disk lit: slightly gibbous, like the Moon shortly after first quarter. The full disk was 0.231 px; the lit part was about 0.13 px wide, which is probably what "0.12 pixel" refers to (our interpretation) | NASA PIA00452 caption |
+| Earth appears "as a crescent only 0.12 pixel in size" | Phase angle 82.5°, 56.5 % of the disk lit: slightly gibbous, like the Moon shortly after first quarter. NASA/JPL's own ephemeris service, JPL Horizons, gives the same illuminated fraction (56.49 %, phase 82.54°; query below). The caption gives no basis for "crescent". "0.12 pixel" is about half of Earth's true diameter of 0.231 px; the same caption gives Venus as "0.11 pixel in diameter", also about half its true 0.220 px, so the caption's sizes look like angular radii or a factor-2 slip (our interpretation) | JPL press caption P36089 C (1990), reused in NASA PIA00452 |
 | Voyager was "more than 4 billion miles from Earth" | 6.055 billion km = 3.76 billion miles (40.48 AU). NASA's PIA23645 caption gives "approximately 3.8 billion miles", consistent with our value | NASA PIA00452 caption |
 | Exposures blue 0.72 s, green 0.48 s, violet 0.72 s | Blue 0.48 s, green 0.72 s, violet 0.72 s (telemetry labels, PDS SIS) | Wikipedia, "Pale Blue Dot" |
 | Frame time 1979-10-02T17:36:47Z | 1990-02-14 04:48:33–04:54:57 UTC (spacecraft time); wrong clock partition in the label | PDS4 XML labels of the frames |
 | The picture shows Earth at 04:48 UTC on 14 February | That is when the light reached Voyager. It left Earth 5 h 37 min earlier, at 23:12–23:18 UTC on 13 February (morning of 14 February in East Asia) | Common simplification |
+
+The Horizons check can be repeated by anyone with one query (quantity 10 = illuminated fraction, 24 = phase angle):
+`https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND='399'&CENTER='500@-31'&MAKE_EPHEM=YES&EPHEM_TYPE=OBSERVER&TLIST='1990-02-14 04:48:33'&TIME_TYPE=UT&QUANTITIES='10,13,24'&ANG_FORMAT=DEG&CSV_FORMAT=YES`
+It returns 56.49 % and 82.537° for Earth, and 42.97 % for Venus (`COMMAND='299'`).
 
 ## 11. Conclusions
 
@@ -395,6 +399,10 @@ independently; corrections are welcome as GitHub issues.
 * Mallama, A. & Hilton, J. L. (2018). Computing apparent planetary magnitudes for The Astronomical Almanac.
   *Astronomy and Computing* 25, 10–24; arXiv:1808.01973.
 * Mayorga, L. C. et al. (2016). Jupiter's phase variations from Cassini. *AJ* 152, 209.
+* Giorgini, J. D. et al. (1996). JPL's on-line solar system data service. *Bull. Am. Astron. Soc.* 28, 1158
+  (JPL Horizons; <https://ssd.jpl.nasa.gov/horizons/>, queried 2026-12-12).
+* JPL Office of Public Information (1990). Caption P36089 C, Voyager 1 Solar System Family Portrait. Copy at NSSDCA:
+  <https://nssdc.gsfc.nasa.gov/photo_gallery/caption/family_portraits.txt> (accessed 2026-12-12).
 * NASA/JPL. PIA00452, "Solar System Portrait – Earth as 'Pale Blue Dot'" (1996).
   <https://science.nasa.gov/photojournal/solar-system-portrait-earth-as-pale-blue-dot/> (accessed 2026-12-12).
 * NASA/JPL-Caltech. PIA23645, "Pale Blue Dot Revisited" (2020).

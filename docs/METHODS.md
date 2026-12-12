@@ -314,10 +314,13 @@ Figure: `figures/probability_map.png`.
 
 ## 10. Corrections to commonly quoted facts
 
-* "Earth was a crescent only 0.12 pixel in size" (NASA PIA00452 caption): the phase angle was 82.5°, so Earth was
-  56.5 % lit, slightly more than half, like the Moon a day after first quarter, not a crescent. Earth's disk was
-  0.231 px across; the sunlit part was about 0.13 px wide, which probably is what the "0.12 pixel" refers to
-  (our interpretation; the caption does not say).
+* "Earth was a crescent only 0.12 pixel in size" (JPL press caption P36089 C of 1990, reused in NASA PIA00452): the
+  phase angle was 82.5°, so Earth was 56.5 % lit, slightly more than half, like the Moon a day after first quarter,
+  not a crescent. NASA/JPL's own ephemeris service JPL Horizons gives the same: illuminated fraction 56.49 %, phase
+  82.54° (observer `500@-31`, 1990-02-14 04:48:33 UT, quantities 10 and 24). The caption gives no basis for
+  "crescent". Earth's disk was 0.231 px across; "0.12 pixel" is about half of that, and the same caption gives Venus
+  as "0.11 pixel in diameter", also about half its true 0.220 px. The caption's sizes therefore look like angular
+  radii or a factor-2 slip (our interpretation; the caption does not say).
 * Exposure times: violet 0.72 s, green 0.72 s, blue 0.48 s (telemetry labels), not blue 0.72 / green 0.48.
 * The Pale Blue Dot photons left Earth on 13 February 1990 at 23:12–23:18 UTC (14 February, morning, local time in
   East Asia), not at 04:48 UTC, which is when they reached Voyager.
