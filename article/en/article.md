@@ -63,7 +63,7 @@ The answer, averaged over everyone living on the good side:
 > **About 1 in 18 billion.**
 > (Plausible range: 1 in 9 billion to 1 in 34 billion.)
 
-That is roughly 60 times less likely than winning the US Powerball jackpot (1 in 292 million), and more than a thousand times less likely than hitting the jackpot in a classic 6-from-49 lottery (1 in 14 million).
+Strictly speaking, this is an upper limit: like the photon count, it assumes the detector responded to every photon it was sensitive to, so the real odds can only be lower. That is roughly 60 times less likely than winning the US Powerball jackpot (1 in 292 million), and more than a thousand times less likely than hitting the jackpot in a classic 6-from-49 lottery (1 in 14 million).
 
 The odds were not the same everywhere. Most people on the good side lived near the sunrise line, in eastern China, Java and the Philippines, where the Sun was low and its light had to cross a lot of air. They had the worst odds. People in Australia and Japan, with the Sun well up, did better:
 
