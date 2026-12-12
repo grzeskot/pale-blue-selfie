@@ -1,7 +1,7 @@
 # Pale Blue Selfie: what Voyager 1 actually saw of Earth on 14 February 1990, and the chance that you were in the picture
 
-*Technical write-up, version 1.0-draft (2026-12-12). Based on analysis v0.2 (commit `54086ad`), approved by an
-independent technical review. Every number in this text comes from the files in `results/` produced by
+*Technical write-up, version 1.0-draft (2026-12-12). Based on analysis v0.2.1 (commit `c2ff4d5`; numerical results
+identical to v0.2, approved by an independent technical review). Every number in this text comes from the files in `results/` produced by
 `analysis/run_all.py`; where this text and those files disagree, the files are authoritative.*
 
 *Authors: Pale Blue Selfie contributors (see "Contributions and AI disclosure" at the end).*
@@ -66,7 +66,7 @@ All data are public. `analysis/fetch_data.py` downloads them and verifies them a
 | Independent ephemeris | JPL Horizons, trajectory `VOYAGER_1_ST+REFIT2022_M` (raw answers in `results/horizons_raw_*.txt`) | Cross-check |
 | Camera calibration and spectral response | Danielson et al. (1981), Tables 1, 2, 4 | Calibration, photon budget |
 | Solar spectrum | ASTM G173-03 extraterrestrial (AM0) | Photon budget |
-| Earth phase curve (prior) | Robinson (2025) | Independent check |
+| Earth phase curve (prior) | Robinson (2026) | Independent check |
 | Jupiter brightness | Mallama & Hilton (2018), eq. 9; Willmer (2018) | Calibration check |
 | Clouds, 13/14 February 1990 | NOAA CDR GridSat-B1 [Knapp et al. 2011] | Rendering, realistic estimate |
 | Population in 1990 | GHS-POP R2023A, 30″ [Schiavina et al. 2023] | Population weighting |
@@ -101,8 +101,8 @@ this paper summarises them and gives the reasoning.
 ## 4. Geometry
 
 For each exposure time we compute, with light-time and stellar-aberration corrections (SPICE `CN+S`), Earth's
-position seen from Voyager 1, the phase angle Sun–Earth–Voyager, the sub-spacecraft point on the WGS84/ITRF93
-ellipsoid and the sub-solar point at the moment the light left Earth.
+position seen from Voyager 1, the phase angle Sun–Earth–Voyager, the sub-spacecraft point on the reference
+ellipsoid (≈ WGS84) in the ITRF93 frame and the sub-solar point at the moment the light left Earth.
 
 **Results (violet frame).**
 
@@ -172,15 +172,16 @@ better-founded plane fit and note that the quoted errors roughly cover the diffe
 to radiance factor I/F, and integrating over the aperture and dividing by Earth's solid angle gives the
 disk-integrated reflectance p·Φ(α) at α = 82.54°:
 
-| Filter | Measured p·Φ | Prior (Robinson 2025) |
+| Filter | Measured p·Φ | Prior (Robinson 2026) |
 |---|---|---|
 | violet | 0.099 ± 0.025 | 0.080 |
 | green | 0.071 ± 0.022 | 0.066 |
 | blue | 0.076 ± 0.022 | 0.080 |
 
-The prior combines Robinson's geometric albedos (p_B = 0.277, p_V = 0.226) with his Henyey–Greenstein phase function
-(g = −0.33). All three filters agree within 1σ; the slightly higher violet value is expected because Earth is bluer
-than the B band (Rayleigh scattering). We tested the calibration on Jupiter, imaged by the same camera in the same
+The prior combines the geometric albedos of Robinson (2026) (p_B = 0.277, p_V = 0.226) with the Henyey–Greenstein
+phase function of that paper (g = −0.33). All three filters agree within 1σ; the slightly higher violet value is
+expected because the violet filter (≈ 414 nm) is bluer than the B band, where Earth is brighter (Rayleigh
+scattering). We tested the calibration on Jupiter, imaged by the same camera in the same
 gain state twenty minutes earlier: in the green filter, closest to the V band, measured/predicted = 1.17 [Mallama &
 Hilton 2018, whose Jupiter model is based on Mayorga et al. 2016]. We adopt a ±20 % systematic calibration uncertainty. Later corrections by the Voyager imaging team
 (memos of 1986, 1989 and 1990 in the PDART bundle) lie within this range and were not applied.
@@ -202,7 +203,7 @@ relative vidicon sensitivity from Danielson et al. (1981, Table 4). The result i
 | violet | 1.63 × 10⁵ |
 | green | 1.44 × 10⁵ |
 | blue | 1.62 × 10⁵ |
-| **total** | **≈ 4.7 × 10⁵** (±30 % statistical, ±20 % systematic) |
+| **total** | **≈ 4.7 × 10⁵** (±16 % statistical for the three-frame sum, ±25–31 % per frame; ±20 % systematic) |
 
 **This is an upper bound.** S_vid is a relative sensitivity, normalised to 1 at its peak; the absolute quantum
 efficiency of the vidicon (≤ 1) is not given in the sources we used. The number of photons that actually produced
@@ -312,8 +313,10 @@ about 0.06 people's worth of photons, so in roughly one such morning in seventee
 clouds and indoor life of an actual Wednesday morning, the chance that anybody at all was in the Pale Blue Dot is
 roughly one in two hundred.
 
-Two caveats limit the meaning of "being in the picture". First, our photon count is an upper bound (section 6), so
-all probabilities are upper bounds by the same factor. Second, an individual photon carries no label; P is the
+Two caveats limit the meaning of "being in the picture". First, our photon count is an upper bound with respect to
+the detector's (unknown) absolute quantum efficiency, so the probabilities are too; neglected skylight and ground
+reflections work in the opposite direction (up to ×2 near sunrise), so the numbers are best read as
+order-of-magnitude estimates. Second, an individual photon carries no label; P is the
 probability in the statistical sense of a Poisson process, not a claim that a particular photon can be traced to a
 particular person.
 
@@ -325,7 +328,7 @@ particular person.
 | Absolute calibration | ±20 % | Jupiter check (green +17 %) |
 | Identification of Earth | low risk overall; each frame only 3.2–3.9σ | Four independent tests |
 | Background model | up to ×2 (green, blue) with a cruder method | Plane fit with empty-aperture correction |
-| Vidicon absolute quantum efficiency | unknown factor ≤ 1 | Results are upper bounds |
+| Vidicon absolute quantum efficiency | unknown factor ≤ 1 | Photon count is an upper bound in this respect |
 | Person model (albedo, size, posture) | ×2–3 | Monte Carlo |
 | Aerosols | ±30 % at low Sun | Monte Carlo |
 | Diffuse skylight, ground reflections | may underestimate by up to ×2 near sunrise | Not modelled |
@@ -337,7 +340,7 @@ particular person.
 inputs: a different SPICE trajectory file, NAIF's clock kernel instead of the label times, a JPL Horizons observer
 table, their own photometry, a different Rayleigh formula and their own population aggregation. Geometry agreed to
 better than 0.001°, photometry within 5 %, registrable photons exactly (4.68 × 10⁵), the good-side population within
-0.2 % and the population-mean probability within 6 % (5.1 × 10⁻¹¹ vs 5.4 × 10⁻¹¹). The first review (of v0.1) led to
+0.3 % and the population-mean probability within 6 % (5.1 × 10⁻¹¹ vs 5.4 × 10⁻¹¹). The first review (of v0.1) led to
 three corrections, all included here: spectral weighting of the photons by the vidicon sensitivity (which roughly
 halved the probabilities), reporting the photometric S/N rather than the search statistic, and a single statistical
 basis for all probabilities. The reports are published with the repository.
@@ -387,7 +390,7 @@ independently; corrections are welcome as GitHub issues.
 * Kasten, F. & Young, A. T. (1989). Revised optical air mass tables and approximation formula. *Appl. Opt.* 28,
   4735–4738.
 * Knapp, K. R. et al. (2011). Globally gridded satellite observations for climate studies. *Bull. Amer. Meteor. Soc.*
-  92, 1501–1503 (GridSat-B1).
+  92(7), 893–907. doi:10.1175/2011BAMS3039.1 (GridSat-B1).
 * Mallama, A. & Hilton, J. L. (2018). Computing apparent planetary magnitudes for The Astronomical Almanac.
   *Astronomy and Computing* 25, 10–24; arXiv:1808.01973.
 * Mayorga, L. C. et al. (2016). Jupiter's phase variations from Cassini. *AJ* 152, 209.
@@ -395,12 +398,12 @@ independently; corrections are welcome as GitHub issues.
   <https://science.nasa.gov/photojournal/solar-system-portrait-earth-as-pale-blue-dot/> (accessed 2026-12-12).
 * NASA/JPL-Caltech. PIA23645, "Pale Blue Dot Revisited" (2020).
   <https://science.nasa.gov/photojournal/pale-blue-dot-revisited> (accessed 2026-12-12).
-* Robinson, T. D. (2025). Inferring and interpreting the visual geometric albedo and phase function of Earth.
-  *Planet. Sci. J.*; arXiv:2507.22258.
+* Robinson, T. D. (2026). Inferring and interpreting the visual geometric albedo and phase function of Earth.
+  *Planet. Sci. J.* 7(1), 12. doi:10.3847/PSJ/ae2ec6; arXiv:2507.22258 (2025).
 * Sagan, C. (1994). *Pale Blue Dot: A Vision of the Human Future in Space.* Random House, New York.
 * Schiavina, M., Freire, S., Carioli, A. & MacManus, K. (2023). GHS-POP R2023A – GHS population grid multitemporal
   (1975–2030). European Commission, Joint Research Centre.
 * Wenkert, D. et al. (2023). Restoring and archiving Voyager 1 cruise images of Uranus and Neptune. PDS4 bundle
-  `urn:nasa:pds:wenkert_pdart16_vgr_rav1ciun`; Software Interface Specification JPL D-110368.
+  `urn:nasa:pds:wenkert_pdart16_vgr_rav1ciun`, doi:10.17189/t2r8-rk88; Software Interface Specification JPL D-110368.
 * Wikipedia contributors. "Pale Blue Dot". <https://en.wikipedia.org/wiki/Pale_Blue_Dot> (accessed 2026-12-12).
 * Willmer, C. N. A. (2018). The absolute magnitude of the Sun in several filters. *ApJS* 236, 47.
