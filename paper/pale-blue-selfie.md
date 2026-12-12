@@ -4,7 +4,8 @@
 identical to v0.2, approved by an independent technical review). Every number in this text comes from the files in `results/` produced by
 `analysis/run_all.py`; where this text and those files disagree, the files are authoritative.*
 
-*Authors: Pale Blue Selfie contributors (see "Contributions and AI disclosure" at the end).*
+*Authors: Grzegorz Kot and the Pale Blue Selfie contributors, with AI assistance (Anthropic Claude); see "Contributions
+and AI disclosure" at the end.*
 
 ---
 
@@ -374,9 +375,9 @@ GHS-POP © European Union, CC BY 4.0; GridSat-B1 NOAA; Natural Earth public doma
 
 ## Contributions and AI disclosure
 
-The project was conceived by the repository owner. The analysis code, this text and the independent technical
-reviews were produced with the assistance of AI (Anthropic Claude), working as separate roles, under the direction
-and review of the project owner. All inputs are public and all steps are scripted, so every claim can be checked
+The project was conceived and directed by Grzegorz Kot. The analysis code, this text and the independent technical
+reviews were produced with the assistance of AI (Anthropic Claude), working as separate roles, under his direction
+and review. Further contributors are listed in the repository's commit history. All inputs are public and all steps are scripted, so every claim can be checked
 independently; corrections are welcome as GitHub issues.
 
 ## References
