@@ -22,6 +22,8 @@ Full method, sources and uncertainties: [`docs/METHODS.md`](docs/METHODS.md).
 | `results/` | all numerical results (JSON) and raw JPL Horizons answers |
 | `figures/` | figures |
 | `docs/METHODS.md` | methods, assumptions, references |
+| `paper/` | technical write-up |
+| `rnaas/` | short research note (draft for Research Notes of the AAS) |
 
 ## Reproduce
 
@@ -34,3 +36,14 @@ python analysis/run_all.py
 
 Voyager images: NASA/JPL-Caltech, PDS Imaging Node (PDART bundle by D. Wenkert et al.). SPICE kernels: NASA NAIF.
 Population: GHS-POP R2023A © European Union, CC BY 4.0. Clouds: NOAA CDR GridSat-B1. Maps: Natural Earth.
+
+## How to cite
+
+Grzegorz Kot and the Pale Blue Selfie contributors (2026), *Pale Blue Selfie: an open re-analysis of Voyager 1's
+Pale Blue Dot image*, version 1.0.0, Zenodo, doi:10.5281/zenodo.XXXXXXX (DOI assigned at the first release; see
+`CITATION.cff`).
+
+## Licence
+
+All material in this repository (code, text, figures and numerical results) is licensed under CC BY 4.0, see
+[`LICENSE`](LICENSE). Input data keep their own licences (above).

@@ -1,0 +1,130 @@
+%% Research Note of the AAS (RNAAS) -- DRAFT for submission
+%% Limits (journals.aas.org/research-note-preparation-guidelines, checked 2026-12-12):
+%%   <= 1500 words incl. title, headers, caption, acknowledgments and references;
+%%   abstract <= 150 words; one figure OR one table; no line numbers.
+%% Numbers: only from docs/METHODS.md and results/*.json (analysis v0.2.1, reviewed).
+%% Compile with AASTeX v7 (aastex701.cls, on CTAN/Overleaf). The draft was test-compiled
+%% with aastex631 only (see rnaas/README.md); recompile with v7 before submission.
+\documentclass{aastex701}
+
+\shorttitle{A Pale Blue Selfie}
+\shortauthors{Kot}
+
+\begin{document}
+
+\title{The Pale Blue Dot from the Raw Frames: Geometry, Earth's Photometry, and the Odds of Being in the Picture}
+
+\author{Grzegorz Kot}
+\affiliation{Independent researcher}
+\email{AUTHOR-EMAIL-PLACEHOLDER}
+
+\begin{abstract}
+Basic facts of Voyager~1's Pale Blue Dot image (1990 February 14, 40.48\,au) are often quoted inconsistently. I
+re-analyze the three raw frames with SPICE geometry. Earth was seen at a phase angle of $82.54^\circ$, so 56.5\% of
+its disk was sunlit. The sub-spacecraft point at the first (violet) exposure was $11.31^\circ$\,N, $116.09^\circ$\,E
+(geodetic), at 06:42 local solar time. Earth is detected at 3.2--3.9$\sigma$ per frame; its reflectance matches an
+independent model within $1\sigma$. At most $\approx4.7\times10^5$ photons from Earth could be registered in the
+three exposures. For a person outdoors under a clear sky on the sunlit side facing Voyager, the probability that one
+was reflected by them is of order one in 18 billion; with real clouds and realistic time spent outdoors, the chance
+that anybody is in the image is $\sim$0.5\%.
+\end{abstract}
+
+\keywords{Earth (planet) --- Voyager --- Photometry --- Planetary phase curves}
+
+\section{Data and geometry}
+
+The image is a composite of three Voyager~1 narrow-angle frames: 055590.004 (violet, 0.72\,s), .006 (green,
+0.72\,s) and .007 (blue, 0.48\,s), taken at 04:48:33, 04:51:45 and 04:54:57\,UTC (spacecraft event time)
+\citep{wenkert2023}. The exposure times are those of the telemetry labels; some secondary sources swap blue and
+green. The PDS4 labels of these files give a start time in 1979, which is the wrong spacecraft-clock partition; the
+times above follow from the FDS count with partition~4.
+
+Geometry was computed with SPICE \citep{acton1996} using light-time and stellar-aberration corrections, and agrees
+with JPL Horizons to $<0.001^\circ$ in the sub-spacecraft point. Voyager was 40.477\,au (6.055 billion km) from
+Earth; the light left Earth on February 13 at 23:11:55--23:18:19\,UTC. The phase angle was $82.54^\circ$, so 56.5\%
+of the disk was sunlit, a slightly gibbous ``half Earth'' rather than the crescent of NASA's caption
+\citep{pia00452}. Earth's disk spanned $0.434''$, i.e., 0.231 pixel. The sub-spacecraft point moved from
+$116.09^\circ$\,E (violet) to $114.49^\circ$\,E (blue) at $11.31^\circ$\,N geodetic, in the South China Sea west of
+Palawan, just after local sunrise.
+
+\section{Detection and photometry}
+
+No attitude data exist for this sequence, so Earth was located blindly. After subtracting a running median and
+masking detector blemishes and telemetry errors, the top-ranked point source in each frame lies on the
+scattered-sunlight ray, as NASA's caption describes, and the three positions move consistently with the rays between
+frames. Aperture photometry ($r=3$\,px) with a plane background and an empty-aperture bias correction along the same
+ray gives a photometric S/N of 3.9 (violet), 3.2 (green) and 3.4 (blue). No single frame is a strong detection;
+the identification rests on the ray position, the consistent pointing drift, the point-spread shape and the colors.
+
+Calibrated with the factors of \citet{danielson1981}, the disk-integrated reflectance $p\Phi(82.5^\circ)$ is
+$0.099\pm0.025$ (violet), $0.071\pm0.022$ (green) and $0.076\pm0.022$ (blue). The geometric albedos and phase
+function of \citet{robinson2026} predict 0.080, 0.066 and 0.080: all agree within $1\sigma$. A Jupiter frame from the
+same session reproduces Jupiter's V-band brightness \citep{mallama2018} to $+17\%$ in green; I adopt a $\pm20\%$
+calibration uncertainty.
+
+\section{Photons}
+
+Integrating the measured reflectance over the solar spectrum (ASTM G173-03), telescope aperture, optics and filter transmission and
+the vidicon's relative spectral sensitivity \citep{danielson1981} gives $1.6\times10^5$ (violet), $1.4\times10^5$
+(green) and $1.6\times10^5$ (blue) photons, $\approx4.7\times10^5$ in total ($\pm16\%$ statistical, $\pm20\%$
+systematic). This is an upper bound on the photons that produced signal, because the vidicon's absolute quantum
+efficiency ($\le1$) is not known.
+
+\section{Was anyone in the picture?}
+
+I model a standing person as a vertical Lambertian cylinder plus a horizontal top (head and shoulders), lit by
+direct sunlight and observed through the atmosphere (Rayleigh scattering after \citealt{bodhaine1999}, aerosols, and
+air mass after \citealt{kasten1989}). The expected number of registered photons reflected by that person in the
+three frames, $\lambda$, gives $P = 1-e^{-\lambda}\approx\lambda$. $\lambda$ uses the same throughput model as the
+photon count but not Earth's measured brightness. Values are medians and 68\% ranges of 400 Monte Carlo draws over
+albedo (0.1--0.5), body size and aerosol depth.
+
+On the part of Earth that was both sunlit and facing Voyager (27\% of the surface, $1.05\times10^9$ people in 1990;
+\citealt{schiavina2023}), the population-mean probability for a person outdoors under a clear sky is
+$5.4\times10^{-11}$ ($2.9\times10^{-11}$--$1.1\times10^{-10}$), about one in 18 billion (Figure~\ref{fig:map}). It is
+lower than the area mean ($1.6\times10^{-10}$) because most people lived near the sunrise line, where sunlight crossed
+much air. Sydney reaches $2.9\times10^{-10}$, Tokyo $2.0\times10^{-10}$, Manila and Shanghai $4.7\times10^{-11}$. If
+everyone had been outdoors under a clear sky, the expected number of people in the image would be 0.057
+(0.031--0.11). With the real cloud field of that hour \citep{knapp2011} and 5--30\% of people outdoors, it is 0.0055
+(0.0024--0.013): roughly a 0.5\% chance that anybody at all is in the Pale Blue Dot.
+
+These are order-of-magnitude estimates. The unknown quantum efficiency would lower them; diffuse skylight, which is
+neglected, could raise them by up to a factor of two near sunrise.
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.62\textwidth]{figure1.pdf}
+\caption{Probability that at least one photon reflected by a person outdoors under a clear sky could be registered in
+the three Pale Blue Dot frames (Monte Carlo median), on Earth as seen from Voyager~1 (north up; the camera roll is
+unknown). Cross: sub-spacecraft point of the violet frame. Grey: night side.\label{fig:map}}
+\end{figure}
+
+Code, results, raw-data checksums and full methods are archived at
+\dataset[doi:10.5281/zenodo.XXXXXXX]{https://doi.org/10.5281/zenodo.XXXXXXX}.
+
+\begin{acknowledgments}
+AI disclosure: Anthropic's Claude (a large language model) wrote the analysis code, ran the computations and
+drafted this note; a separate Claude instance reviewed the analysis independently with its own code. The author
+directed the work and takes responsibility for the content.
+\end{acknowledgments}
+
+\software{SpiceyPy/CSPICE \citep{acton1996}, NumPy, SciPy, Matplotlib, Cartopy with Natural Earth data, pvlib}
+
+\begin{thebibliography}{}
+\bibitem[Acton(1996)]{acton1996} Acton, C.~H. 1996, P\&SS, 44, 65
+\bibitem[Bodhaine et al.(1999)]{bodhaine1999} Bodhaine, B.~A., Wood, N.~B., Dutton, E.~G., \& Slusser, J.~R. 1999,
+  JAtOT, 16, 1854
+\bibitem[Danielson et al.(1981)]{danielson1981} Danielson, G.~E., Kupferman, P.~N., Johnson, T.~V., \& Soderblom,
+  L.~A. 1981, JGR, 86, 8683
+\bibitem[Kasten \& Young(1989)]{kasten1989} Kasten, F., \& Young, A.~T. 1989, ApOpt, 28, 4735
+\bibitem[Knapp et al.(2011)]{knapp2011} Knapp, K.~R., et al. 2011, BAMS, 92, 893, doi:10.1175/2011BAMS3039.1
+\bibitem[Mallama \& Hilton(2018)]{mallama2018} Mallama, A., \& Hilton, J.~L. 2018, A\&C, 25, 10
+\bibitem[NASA/JPL(1996)]{pia00452} NASA/JPL 1996, Photojournal PIA00452
+\bibitem[Robinson(2026)]{robinson2026} Robinson, T.~D. 2026, PSJ, 7, 12, doi:10.3847/PSJ/ae2ec6
+\bibitem[Schiavina et al.(2023)]{schiavina2023} Schiavina, M., Freire, S., Carioli, A., \& MacManus, K. 2023,
+  GHS-POP R2023A, European Commission JRC
+\bibitem[Wenkert et al.(2023)]{wenkert2023} Wenkert, D., et al. 2023, PDS4 bundle wenkert\_pdart16\_vgr\_rav1ciun,
+  doi:10.17189/t2r8-rk88
+\end{thebibliography}
+
+\end{document}

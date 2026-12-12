@@ -1,0 +1,46 @@
+{
+  "title": "Pale Blue Selfie: an open re-analysis of Voyager 1's Pale Blue Dot image",
+  "upload_type": "software",
+  "description": "<p>Open, reproducible re-analysis of the three raw Voyager 1 narrow-angle frames of Earth taken on 14 February 1990 (the \"Pale Blue Dot\"), starting from the raw frames in NASA's Planetary Data System and NAIF SPICE geometry.</p><p>Contents: Python pipeline (<code>analysis/</code>), numerical results (<code>results/</code>), figures, full methods with every source and assumption (<code>docs/METHODS.md</code>), a technical write-up (<code>paper/</code>) and a short research note (<code>rnaas/</code>). Input data are downloaded by the pipeline and verified against SHA-256 checksums; they are not included.</p><p>Main results: phase angle 82.54 deg (56.5 % of Earth's disk sunlit); sub-spacecraft point 11.31 N, 116.09 E (geodetic) at the violet exposure; at most about 4.7e5 photons from Earth that the camera could register in the three frames (upper bound); probability that a given person outdoors under a clear sky on the sunlit side facing Voyager is \"in the picture\" of order 1 in 18 billion (order-of-magnitude estimate).</p><p>The analysis was carried out with AI assistance (Anthropic Claude) and checked by an independent technical review; responsibility for the content lies with the author(s).</p><p>Licence: CC BY 4.0 for all material (code, text, figures, results); see LICENSE.</p>",
+  "creators": [
+    {
+      "name": "Kot, Grzegorz"
+    },
+    {
+      "name": "Pale Blue Selfie contributors"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "version": "1.0.0",
+  "keywords": [
+    "Voyager 1",
+    "Pale Blue Dot",
+    "Earth as an exoplanet",
+    "photometry",
+    "SPICE",
+    "Planetary Data System",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.17189/t2r8-rk88",
+      "relation": "isDerivedFrom",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.3847/PSJ/ae2ec6",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1175/2011BAMS3039.1",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ]
+}
