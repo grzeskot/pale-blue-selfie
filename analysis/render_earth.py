@@ -88,9 +88,10 @@ def main():
             x, y, vis = project(xy[:, 0], xy[:, 1])
             x = np.where(vis, x, np.nan); ax.plot(x, y, color="w", lw=0.35, alpha=0.35)
     # terminator, sub-points, cities
-    sV = (g["subV1_nearpoint_lon_deg_east"], g["subV1_nearpoint_geodetic_lat_deg"])
+    # sub-spacecraft point as quoted everywhere: Earth-centre line ("intercept"), geodetic latitude (map/GPS)
+    sV = (g["subV1_intercept_lon_deg_east"], g["subV1_intercept_geodetic_lat_deg"])
     x, y, _ = project(np.array([sV[0]]), np.array([sV[1]])); ax.plot(x, y, "+", color="cyan", ms=14, mew=2)
-    ax.annotate(f"centre of the view\n{sV[1]:.2f}°N {sV[0]:.2f}°E", (x[0], y[0]), (x[0] - 0.45, y[0] - 0.30), color="cyan", arrowprops=dict(arrowstyle="-", color="cyan", lw=0.8), fontsize=10)
+    ax.annotate(f"centre of the view\n{sV[1]:.2f}°N {sV[0]:.2f}°E (geodetic)", (x[0], y[0]), (x[0] - 0.95, y[0] - 0.15), color="cyan", arrowprops=dict(arrowstyle="-", color="cyan", lw=0.8), fontsize=10)
     for name, lo, la in [("Manila", 120.98, 14.6), ("Beijing", 116.4, 39.9), ("Shanghai", 121.47, 31.23), ("Tokyo", 139.7, 35.7),
                          ("Jakarta", 106.8, -6.2), ("Sydney", 151.2, -33.9), ("Perth", 115.86, -31.95), ("Ho Chi Minh City", 106.7, 10.8), ("Hong Kong", 114.17, 22.3)]:
         x, y, vis = project(np.array([lo]), np.array([la]))
