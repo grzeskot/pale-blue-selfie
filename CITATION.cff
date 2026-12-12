@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this analysis, its code or its results, please cite it as below."
+type: software
+title: "Pale Blue Selfie: an open re-analysis of Voyager 1's Pale Blue Dot image"
+abstract: >-
+  Open, reproducible re-analysis of the three raw Voyager 1 narrow-angle frames
+  of Earth taken on 14 February 1990 (the "Pale Blue Dot"), using NASA PDS raw
+  data and NAIF SPICE geometry. It gives the viewing geometry (phase angle 82.54 deg,
+  56.5 % of the disk sunlit; sub-spacecraft point 11.31 N, 116.09 E geodetic),
+  Earth's photometry in three filters, an upper bound on the number of Earth
+  photons the camera could register (about 4.7e5), and an order-of-magnitude
+  estimate of the probability that a given person was "in the picture".
+authors:
+  - family-names: Kot
+    given-names: Grzegorz
+  - name: "Pale Blue Selfie contributors"
+version: 1.0.0
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/grzeskot/pale-blue-selfie"
+keywords:
+  - Voyager 1
+  - Pale Blue Dot
+  - Earth as an exoplanet
+  - photometry
+  - SPICE
+  - planetary data system
+  - reproducibility
+references:
+  - type: data
+    title: "Restoring and Archiving Voyager 1 Cruise Images of Uranus and Neptune (PDS4 bundle urn:nasa:pds:wenkert_pdart16_vgr_rav1ciun)"
+    authors:
+      - family-names: Wenkert
+        given-names: D.
+    doi: 10.17189/t2r8-rk88
