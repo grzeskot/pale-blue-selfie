@@ -376,7 +376,7 @@ GHS-POP © European Union, CC BY 4.0; GridSat-B1 NOAA; Natural Earth public doma
 ## Contributions and AI disclosure
 
 The project was conceived and directed by Grzegorz Kot. The analysis code, this text and the independent technical
-reviews were produced with the assistance of AI (Anthropic Claude), working as separate roles, under his direction
+reviews were produced with the assistance of AI (Anthropic Claude), working as separate roles, under the author's direction
 and review. Further contributors are listed in the repository's commit history. All inputs are public and all steps are scripted, so every claim can be checked
 independently; corrections are welcome as GitHub issues.
 
