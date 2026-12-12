@@ -128,6 +128,8 @@ def main():
     # real cloud opacity at that hour (GridSat-B1 IR, same mapping as the rendering), per cell
     from render_earth import cloud_field
     clat, clon, Tb, _ = cloud_field(geo["055590.004"]["earth_emission_utc"].replace("T", " "))
+    # GridSat-B1 covers only +-70 deg latitude: cells poleward of that take the edge row (clip below), and
+    # pixels with no valid IR value get opacity 0.5. Both affect a negligible share of the population.
     ci = np.clip(np.round((LAT[sel] - clat[0]) / (clat[1] - clat[0])).astype(int), 0, len(clat) - 1)
     cj = np.clip(np.round((LON[sel] - clon[0]) / (clon[1] - clon[0])).astype(int), 0, len(clon) - 1)
     Tcell = Tb[ci, cj]
