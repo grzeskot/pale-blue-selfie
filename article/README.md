@@ -47,7 +47,7 @@ reviewer. No number in the article goes beyond those results.
 
 ## Open points for the author
 
-* Byline, author quote, contact details and credit line in the press release: placeholders `[...]`.
+* Author: Grzegorz Kot (confirmed). Still open: other contributors' names, author's role and quote, contact email/phone, credit line: placeholders `[...]`.
 * The repository has no licence file yet; the press release mentions "openly [LICENCE TO BE CHOSEN]".
 * `figures/earth_from_voyager.png` labels the centre as "11.23° N" (geocentric) while the text uses 11.31° N
   (geodetic, the map/GPS value). Both are correct, but a reader will notice; suggest relabelling the figure.

@@ -2,7 +2,7 @@
 
 ## We went back to Voyager 1's raw frames to find out who, if anyone, is in humanity's most famous photo of itself. The answer: almost certainly nobody, and here is who came closest.
 
-*By [AUTHOR NAME]. Data, code and full method: [github.com/grzeskot/pale-blue-selfie](https://github.com/grzeskot/pale-blue-selfie)*
+*By Grzegorz Kot, with [OTHER CONTRIBUTORS] and AI assistance (Claude, Anthropic) for the analysis, independent review and drafting. Data, code and full method: [github.com/grzeskot/pale-blue-selfie](https://github.com/grzeskot/pale-blue-selfie)*
 
 ---
 

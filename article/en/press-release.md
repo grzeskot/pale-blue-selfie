@@ -20,7 +20,7 @@ The re-analysis also corrects several commonly repeated details: Voyager was 3.7
 All data, code, assumptions and uncertainties are published openly [LICENCE TO BE CHOSEN] at **github.com/grzeskot/pale-blue-selfie**. Before publication, every result was recomputed by an independent reviewer using separate code and partly different inputs; the results agreed within 6 %.
 
 > "[QUOTE FROM AUTHOR, 1–2 sentences, e.g. why this question matters to you]"
-> — [AUTHOR NAME], [ROLE]
+> — Grzegorz Kot, [ROLE]
 
 ### Key numbers
 
@@ -44,7 +44,7 @@ Voyager images: NASA/JPL-Caltech. Renderings and maps: [CREDIT LINE], [USAGE TER
 
 ### Contact
 
-[NAME] · [EMAIL] · [PHONE]
+Grzegorz Kot · [EMAIL] · [PHONE]
 Full article: [LINK] · Method: github.com/grzeskot/pale-blue-selfie/blob/main/docs/METHODS.md
 
 ### Background
