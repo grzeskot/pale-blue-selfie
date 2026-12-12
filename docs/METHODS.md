@@ -55,7 +55,7 @@ All primary data are public. `analysis/fetch_data.py` downloads them and verifie
 | Solar spectrum | ASTM G173-03 extraterrestrial (AM0) spectrum, as shipped with `pvlib` | Photon counts |
 | Earth albedo prior | Robinson, T. D. (2025), "Inferring and Interpreting the Visual Geometric Albedo and Phase Function of Earth", PSJ (arXiv 2507.22258) | Independent check |
 | Jupiter brightness | Mallama, A. & Hilton, J. L. (2018), "Computing apparent planetary magnitudes for The Astronomical Almanac", Astronomy and Computing 25, 10 (eq. 9, based on Mayorga et al. 2016, AJ 152, 209); V☉ = −26.76 (Willmer 2018, ApJS 236, 47) | Calibration check |
-| Clouds on 1990-02-13/14 | NOAA CDR GridSat-B1 v02r01, 21 UTC and 00 UTC (Knapp et al. 2011, BAMS 92(7), 893), AWS `noaa-cdr-gridsat-b1-pds` | Rendering only |
+| Clouds on 1990-02-13/14 | NOAA CDR GridSat-B1 v02r01, 21 UTC and 00 UTC (Knapp et al. 2011, BAMS 92(7), 893–907), AWS `noaa-cdr-gridsat-b1-pds` | Rendering; per-cell cloud opacity in the realistic estimate (§8) |
 | Population in 1990 | GHS-POP R2023A, epoch 1990, 30 arcsec, WGS84 (European Commission JRC, CC BY 4.0) | Population weighting |
 | Coastlines, surface texture | Natural Earth (public domain), via `cartopy` | Rendering only |
 
@@ -338,7 +338,7 @@ Outputs: `results/*.json`, `figures/*.png`. Random seeds are fixed.
 * Bodhaine, B. A. et al. (1999), J. Atmos. Oceanic Technol. 16, 1854.
 * Danielson, G. E. et al. (1981), J. Geophys. Res. 86(A10), 8683.
 * Kasten, F. & Young, A. T. (1989), Appl. Opt. 28, 4735.
-* Knapp, K. R. et al. (2011), Bull. Amer. Meteor. Soc. 92(7), 893–907, doi:10.1175/2011BAMS3039.1 (GridSat-B1).
+* Knapp, K. R. et al. (2011), Globally gridded satellite observations for climate studies, Bull. Amer. Meteor. Soc. 92(7), 893–907, doi:10.1175/2011BAMS3039.1 (GridSat-B1).
 * Mallama, A. & Hilton, J. L. (2018), Astronomy and Computing 25, 10; arXiv:1808.01973.
 * Mayorga, L. C. et al. (2016), AJ 152, 209.
 * Robinson, T. D. (2025), Planet. Sci. J., arXiv:2507.22258.
