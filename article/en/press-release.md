@@ -11,7 +11,7 @@ The project, called *Pale Blue Selfie*, started from the original raw images in 
 * **What did Earth look like?** Not a thin crescent, as often described: 56.5 % of Earth's disk was sunlit, a slightly fat "half Earth" facing Asia, Australia and the Pacific.
 * **Where is the centre of the dot?** At 11.31° N, 116.09° E, in the South China Sea west of Palawan (Philippines), just after sunrise local time. The light left Earth on the evening of 13 February UTC, which was already the morning of Valentine's Day in East Asia and Australia.
 * **How much light is in the picture?** At most about 470,000 photons from Earth were registered by Voyager's camera in the three colour frames that make up the image.
-* **Are you in it?** About 1 in 18 billion per person on the sunlit side facing Voyager, if outdoors under a clear sky (plausible range 1 in 9 to 34 billion). This is an upper limit, so the true odds can only be lower. The best odds, about 1 in 3 billion, were on the coast of south-east Australia. In Beijing the Sun had not yet risen.
+* **Are you in it?** About 1 in 18 billion per person on the sunlit side facing Voyager, if outdoors under a clear sky (plausible range 1 in 9 to 34 billion). This is an order-of-magnitude estimate. The best odds, about 1 in 3 billion, were on the coast of south-east Australia. In Beijing the Sun had not yet risen.
 
 Of the 5.3 billion people alive in 1990, about 1.05 billion were on the "good side". Even if all of them had been outdoors under a clear sky, the expected number of people in the image would be only 0.06.
 

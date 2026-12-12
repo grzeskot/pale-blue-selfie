@@ -29,7 +29,7 @@ reviewer. No number in the article goes beyond those results.
 | Calibration (Danielson 1981), Jupiter check 20 min earlier | | METHODS §5 |
 | ≤ 470,000 registrable photons (upper limit) | 4.7 × 10⁵ | METHODS §6; review-v0.2 point 1 (wording "at most") |
 | Person model, 400 Monte Carlo runs | | METHODS §8 |
-| 1 in 18 bn (1 in 9–34 bn) | 5.4 × 10⁻¹¹ (2.9 × 10⁻¹¹ – 1.1 × 10⁻¹⁰) | METHODS §8, `results/probability.json` |
+| 1 in 18 bn (1 in 9–34 bn), order-of-magnitude estimate (QE lowers it, skylight up to ×2 raises it) | 5.4 × 10⁻¹¹ (2.9 × 10⁻¹¹ – 1.1 × 10⁻¹⁰) | METHODS §6, §8, §9; technical review note |
 | Powerball 1 in 292 million → ~60× | 1 in 292,201,338 (current game matrix 5/69 + 1/26) | Lottery odds, standard combinatorics |
 | 6/49 lottery 1 in 14 million → >1,000× | C(49,6) = 13,983,816 | Combinatorics |
 | City odds | Sydney 2.9e-10, Perth 2.1e-10, Tokyo 2.0e-10, Manila 4.7e-11, Shanghai 4.7e-11, Jakarta 1.0e-11, Hong Kong 8e-12; best inhabited 3.3e-10 | METHODS §8 (MC medians) |
