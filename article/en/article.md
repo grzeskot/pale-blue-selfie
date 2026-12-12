@@ -16,13 +16,15 @@ We decided to find out. Not with a back-of-the-envelope guess, but by going back
 
 Here is what we found.
 
-## 1. Earth was not a crescent
+## 1. Earth was more than half lit
 
 The Pale Blue Dot is not one photograph but three, taken a few minutes apart through violet, blue and green filters and combined into a colour image. The raw frames still sit in NASA's Planetary Data System, and NASA's navigation team (NAIF) publishes Voyager's reconstructed path through space. Put the two together and you can tell exactly what Voyager was looking at.
 
 At the moment of the first exposure Voyager 1 was **40.48 astronomical units from Earth: 6.055 billion kilometres, or 3.76 billion miles**. Light took 5 hours and 37 minutes to make the trip.
 
-From that distance Earth was just 0.43 arcseconds across, about a quarter of one pixel of Voyager's narrow-angle camera. Enlarge it, though, and you would not see the thin crescent described in some captions. The Sun, Earth and Voyager formed an angle of 82.5°, so **56.5 % of Earth's visible disk was sunlit**: a slightly fat half-Earth, like the Moon a day after first quarter.
+From that distance Earth was just 0.43 arcseconds across, about a quarter of one pixel of Voyager's narrow-angle camera. Enlarge it, though, and you would not see a thin crescent. According to JPL's own ephemeris service, Horizons, the Sun, Earth and Voyager formed an angle of 82.5°, so **56.5 % of Earth's visible disk was sunlit**: slightly more than half, like the Moon a day or two after first quarter. Our own calculation gives the same number.
+
+You can check this with school geometry. Voyager was 40.48 AU from Earth but only 40.36 AU from the Sun, so Earth sat slightly *behind* the Sun as seen from the spacecraft, and Voyager saw a little more than half of Earth's day side. It was also 33° above the plane of the planets, so it was not looking back at Earth's night side.
 
 ![Earth as Voyager 1 saw it, enlarged, with the real cloud cover of that hour](../../figures/earth_from_voyager.png)
 
@@ -95,8 +97,8 @@ So in all likelihood, the Pale Blue Dot is a portrait of oceans, clouds and land
 
 Redoing the analysis from scratch turned up a few details that are commonly repeated but wrong:
 
-* **Earth was not a crescent.** It was 56.5 % lit, a little more than half.
-* **The distance was 3.76 billion miles** (6.06 billion km), not "more than 4 billion miles" as one NASA caption says.
+* **Earth was more than half lit.** The original 1990 press caption, still used on NASA's Photojournal, says "Earth was a crescent only 0.12 pixel in size". It gives no basis for this and appears to be a simplification. JPL Horizons gives 56.5 % lit. The "0.12 pixel" is about half of Earth's true diameter of 0.23 pixel; the same caption gives Venus as 0.11 pixel, also half its true 0.22 pixel.
+* **The distance was 3.76 billion miles** (6.06 billion km), not "more than 4 billion miles" as the 1990 press caption says (NASA's 2020 remaster gives the correct value, about 3.8 billion miles).
 * **The exposure times are often swapped.** According to the spacecraft's own records, the green frame was exposed for 0.72 s and the blue one for 0.48 s, not the other way round.
 * **A trap for anyone repeating this work:** the modern archive labels of these frames give the wrong date (1979). Using them produces a completely wrong geometry, which may explain why some earlier attempts gave inconsistent answers.
 

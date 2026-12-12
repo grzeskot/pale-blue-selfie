@@ -40,6 +40,7 @@ reviewer. No number in the article goes beyond those results.
 | ≈ 0.005 realistic → ≈ 1 in 200 | 0.0055 (0.0024–0.013) | METHODS §8 |
 | Wednesday morning | | METHODS §7 |
 | Corrections (crescent, 4 bn miles, exposure swap, wrong 1979 label date) | | METHODS §2, §10 |
+| Horizons Illu% 56.49 %; "0.12 px" ≈ half diameter (Venus 0.11 vs 0.22 px); 1990 caption P36089 C source of "crescent" and ">4 bn mi"; PIA23645 ≈ 3.8 bn mi; Voyager 40.361 AU from Sun, 32.8° above ecliptic | | project file review-crescent/CRESCENT_CHECK.md |
 | Uncertainties ±30 % stat, ±20 % syst, ×2–3 person model | | METHODS §9 |
 | Independent review agreement within 6 % | | review-v0.2 |
 | Sagan quote "That's here. That's home. That's us." | | Sagan, *Pale Blue Dot* (1994) |

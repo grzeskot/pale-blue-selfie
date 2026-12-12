@@ -8,14 +8,14 @@
 
 The project, called *Pale Blue Selfie*, started from the original raw images in NASA's Planetary Data System and NASA/JPL's spacecraft navigation data. It answers four questions:
 
-* **What did Earth look like?** Not a thin crescent, as often described: 56.5 % of Earth's disk was sunlit, a slightly fat "half Earth" facing Asia, Australia and the Pacific.
+* **What did Earth look like?** According to NASA/JPL's Horizons ephemeris, 56.5 % of Earth's disk was sunlit, slightly more than half, like the Moon a day or two after first quarter, and not the thin crescent of the 1990 press caption. The lit side faced Asia, Australia and the Pacific.
 * **Where is the centre of the dot?** At 11.31° N, 116.09° E, in the South China Sea west of Palawan (Philippines), just after sunrise local time. The light left Earth on the evening of 13 February UTC, which was already the morning of Valentine's Day in East Asia and Australia.
 * **How much light is in the picture?** At most about 470,000 photons from Earth were registered by Voyager's camera in the three colour frames that make up the image.
 * **Are you in it?** About 1 in 18 billion per person on the sunlit side facing Voyager, if outdoors under a clear sky (plausible range 1 in 9 to 34 billion). This is an order-of-magnitude estimate. The best odds, about 1 in 3 billion, were on the coast of south-east Australia. In Beijing the Sun had not yet risen.
 
 Of the 5.3 billion people alive in 1990, about 1.05 billion were on the "good side". Even if all of them had been outdoors under a clear sky, the expected number of people in the image would be only 0.06.
 
-The re-analysis also corrects several commonly repeated details: Voyager was 3.76 billion miles (6.06 billion km) from Earth, not "more than 4 billion miles"; the green and blue exposure times are often swapped; and the date in the modern archive labels of these frames is wrong, which can derail any attempt to repeat the calculation.
+The re-analysis also corrects several commonly repeated details: Voyager was 3.76 billion miles (6.06 billion km) from Earth, not "more than 4 billion miles" as in the 1990 caption; the green and blue exposure times are often swapped; and the date in the modern archive labels of these frames is wrong, which can derail any attempt to repeat the calculation.
 
 All data, code, assumptions and uncertainties are published openly [LICENCE TO BE CHOSEN] at **github.com/grzeskot/pale-blue-selfie**. Before publication, every result was recomputed by an independent reviewer using separate code and partly different inputs; the results agreed within 6 %.
 
