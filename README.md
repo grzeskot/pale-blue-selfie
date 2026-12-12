@@ -1,0 +1,36 @@
+# Pale Blue Selfie
+
+Were *you* in the Pale Blue Dot? An open, reproducible re-analysis of Voyager 1's famous 14 February 1990
+image of Earth, starting from the raw frames in NASA's Planetary Data System and NASA/JPL's SPICE geometry.
+
+This repository answers four questions:
+
+1. **What would Earth have looked like** in the Pale Blue Dot if it were enlarged? → `figures/earth_from_voyager.png`
+2. **Which point on Earth is at the centre** of the view? → 11.23° N, 116.09° E (South China Sea, west of Palawan), 06:42 local solar time
+3. **How much light from Earth** is in the picture? → about 770,000 photons reached the camera's sensor in the three colour frames
+4. **What is the chance that a given person** on the sunlit side facing Voyager is "in the picture" (reflected a recorded photon)? → about 1 in 8 billion per person; about 0.13 people expected if everyone had been outdoors under a clear sky
+
+Full method, sources and uncertainties: [`docs/METHODS.md`](docs/METHODS.md).
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `analysis/` | Python pipeline (`run_all.py` runs every step) |
+| `data/checksums.sha256` | SHA-256 of every downloaded input file |
+| `data/external/` | downloaded primary data (not committed; created by `fetch_data.py`) |
+| `results/` | all numerical results (JSON) and raw JPL Horizons answers |
+| `figures/` | figures |
+| `docs/METHODS.md` | methods, assumptions, references |
+
+## Reproduce
+
+```
+pip install -r requirements.txt     # exact versions used: requirements-lock.txt
+python analysis/run_all.py
+```
+
+## Credits and licences of the data
+
+Voyager images: NASA/JPL-Caltech, PDS Imaging Node (PDART bundle by D. Wenkert et al.). SPICE kernels: NASA NAIF.
+Population: GHS-POP R2023A © European Union, CC BY 4.0. Clouds: NOAA CDR GridSat-B1. Maps: Natural Earth.

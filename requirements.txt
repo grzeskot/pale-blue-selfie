@@ -1,0 +1,9 @@
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.9
+spiceypy>=6.0      # CSPICE N0067
+pvlib>=0.11        # ASTM G173-03 extraterrestrial (AM0) solar spectrum
+cartopy>=0.24      # Natural Earth coastlines/texture for the rendering
+netCDF4>=1.7       # GridSat-B1 cloud data
+rasterio>=1.4      # GHS-POP 1990 population grid
+pillow

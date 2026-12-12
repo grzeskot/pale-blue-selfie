@@ -1,0 +1,62 @@
+{
+  "055590.004": {
+    "horizons": {
+      "distance_au": 40.477059883997,
+      "phase_deg": 82.5372,
+      "illum_pct": 56.4948,
+      "subV1_lon_east": 116.092968,
+      "subV1_lat": 11.307804,
+      "subsolar_lon_east": 195.572714,
+      "subsolar_lat": -13.278432,
+      "ang_diam_arcsec": 0.434525,
+      "ra": null
+    },
+    "spice_minus_horizons": {
+      "d_distance_km": 18.31067671895397,
+      "d_phase_deg": 9.596182536597553e-06,
+      "d_subV1_lon_deg": -0.0008439672760687245,
+      "d_subV1_lat_deg": -1.8287301616126683e-05,
+      "d_subsolar_lon_deg": 0.0002466073881350894
+    }
+  },
+  "055590.006": {
+    "horizons": {
+      "distance_au": 40.4770500240154,
+      "phase_deg": 82.5391,
+      "illum_pct": 56.49318,
+      "subV1_lon_east": 115.290779,
+      "subV1_lat": 11.307832,
+      "subsolar_lon_east": 194.772676,
+      "subsolar_lat": -13.277676,
+      "ang_diam_arcsec": 0.434525,
+      "ra": null
+    },
+    "spice_minus_horizons": {
+      "d_distance_km": 18.31061081563218,
+      "d_phase_deg": -2.1344349434571086e-05,
+      "d_subV1_lon_deg": -0.0008435618049134064,
+      "d_subV1_lat_deg": -1.6989542338308183e-05,
+      "d_subsolar_lon_deg": 0.00024654525674350225
+    }
+  },
+  "055590.007": {
+    "horizons": {
+      "distance_au": 40.4770401638502,
+      "phase_deg": 82.5409,
+      "illum_pct": 56.49157,
+      "subV1_lon_east": 114.488591,
+      "subV1_lat": 11.30786,
+      "subsolar_lon_east": 193.972638,
+      "subsolar_lat": -13.27692,
+      "ang_diam_arcsec": 0.434525,
+      "ra": null
+    },
+    "spice_minus_horizons": {
+      "d_distance_km": 18.31055235300801,
+      "d_phase_deg": 4.7717802161173495e-05,
+      "d_subV1_lon_deg": -0.0008441625484749693,
+      "d_subV1_lat_deg": -1.5701642480436817e-05,
+      "d_subsolar_lon_deg": 0.00024647076907058363
+    }
+  }
+}
