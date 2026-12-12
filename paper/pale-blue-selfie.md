@@ -309,7 +309,7 @@ because a standing person seen from above shows only head and shoulders: Manila,
 only 11° high), is about six times less likely to be "in the picture" than Sydney.
 
 In everyday terms: if everyone on the good side had been standing outside under a clear sky, the image would contain
-about 0.06 people's worth of photons, so on such morning roughly one in seventeen persons would be in it. With the
+about 0.06 people's worth of photons, i.e. roughly a one-in-seventeen chance that one person would be in it. With the
 clouds and indoor life of an actual Wednesday morning, the chance that anybody at all was in the Pale Blue Dot is
 roughly one in two hundred.
 
