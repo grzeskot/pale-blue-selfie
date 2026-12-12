@@ -6,9 +6,9 @@ image of Earth, starting from the raw frames in NASA's Planetary Data System and
 This repository answers four questions:
 
 1. **What would Earth have looked like** in the Pale Blue Dot if it were enlarged? → `figures/earth_from_voyager.png`
-2. **Which point on Earth is at the centre** of the view? → 11.23° N, 116.09° E (South China Sea, west of Palawan), 06:42 local solar time
-3. **How much light from Earth** is in the picture? → about 770,000 photons reached the camera's sensor in the three colour frames
-4. **What is the chance that a given person** on the sunlit side facing Voyager is "in the picture" (reflected a recorded photon)? → about 1 in 8 billion per person; about 0.13 people expected if everyone had been outdoors under a clear sky
+2. **Which point on Earth is at the centre** of the view? → 11.31° N, 116.09° E (geodetic, as on a map; South China Sea, west of Palawan), 06:42 local solar time
+3. **How much light from Earth** is in the picture? → about 470,000 photons the camera could register (weighted by the vidicon's spectral sensitivity; 770,000 unweighted) in the three colour frames
+4. **What is the chance that a given person** on the sunlit side facing Voyager is "in the picture" (reflected a recorded photon)? → about 1 in 18 billion per person (68 %: 1 in 9 to 34 billion) if outdoors under a clear sky; about 0.06 people expected if everyone had been outdoors under a clear sky, and about a 0.5 % chance that anyone was in it with realistic clouds and time spent outdoors
 
 Full method, sources and uncertainties: [`docs/METHODS.md`](docs/METHODS.md).
 

@@ -13,10 +13,13 @@ Model (all inputs and ranges are documented in docs/METHODS.md, section 6):
  * Expected recorded photons from the person in frame k:
    lambda_k = t_k * A_eff * Int[ Phi_sun(lambda) * T * tau_opt * tau_filt_k ] d lambda * (I/E_sun) / Delta^2
    (A_eff = pi/4 (f/8.5)^2, Phi_sun = AM0 photon irradiance at Earth). Total lambda = sum over the 3 frames.
+   The throughput includes the vidicon's relative spectral response, so lambda counts photons the camera
+   could register (upper bound: the absolute quantum efficiency, unknown, is <= 1).
  * P(person in the picture) = 1 - exp(-lambda)   (Poisson).
  * 'Good side' = Sun above the horizon AND Voyager above the horizon.
 Averages: (a) over area of the good side, (b) over people, using the GHS-POP 1990 population grid (JRC).
-Real-world factors (being outdoors, clouds) are reported separately as multipliers.
+Real-world factors (being outdoors; clouds from the real GridSat-B1 field) are reported separately.
+All headline numbers are Monte Carlo medians with 68 % ranges.
 """
 import json, zipfile, numpy as np, spiceypy as sp, pvlib
 from common import *
@@ -101,7 +104,9 @@ def main():
         airm = kasten_young(z0) + kasten_young(z)
         # photon weight per nm: t * A * Phi_sun * tau_opt * tau_filt / Delta^2  [photons per (m^2 of rho*h*r/pi ...)]
         phi = S1 / rE ** 2 * lam * 1e-9 / (H * C)                              # photons s-1 m-2 nm-1
-        thr = np.interp(lam, T4[:, 0], T4[:, 2]) * np.interp(lam, T4[:, 0], T4[:, FCOL[info["filter"]]])
+        # optics x filter x relative vidicon response (peak 1): photons the camera could register
+        thr = (np.interp(lam, T4[:, 0], T4[:, 2]) * np.interp(lam, T4[:, 0], T4[:, FCOL[info["filter"]]])
+               * np.interp(lam, T4[:, 0], T4[:, 1]))
         w = info["exp_s"] * A_eff * phi * thr * 10.0 / (g["distance_km"] * 1e3) ** 2   # 10 nm bins
         frames.append(dict(s=s, good=good, side=side, top=top, airm=airm, w=w, z0=z0, z=z))
     good_any = frames[0]["good"]
@@ -119,52 +124,72 @@ def main():
             tot = tot + rho / np.pi * geomA * (T @ F["w"])
         return tot
 
-    nominal = dict(rho=0.30, h=1.65, r=0.15, a_top=0.10, tau_a550=0.10)
-    lc = lam_cells(**nominal)
-    P = -np.expm1(-lc)
     A = area[sel]; Pp = pop[sel]
-    res = dict(nominal_parameters=nominal, grid_deg=RES,
+    # real cloud opacity at that hour (GridSat-B1 IR, same mapping as the rendering), per cell
+    from render_earth import cloud_field
+    clat, clon, Tb, _ = cloud_field(geo["055590.004"]["earth_emission_utc"].replace("T", " "))
+    ci = np.clip(np.round((LAT[sel] - clat[0]) / (clat[1] - clat[0])).astype(int), 0, len(clat) - 1)
+    cj = np.clip(np.round((LON[sel] - clon[0]) / (clon[1] - clon[0])).astype(int), 0, len(clon) - 1)
+    Tcell = Tb[ci, cj]
+    cloud = np.where(np.isnan(Tcell), 0.5, np.clip((283.0 - Tcell) / 45.0, 0, 1))
+    res = dict(grid_deg=RES, basis="All headline values are Monte Carlo medians with 16-84 % (68 %) ranges; "
+               "'nominal' values (single parameter set) are given for reference only.",
                good_side_area_fraction=float(A.sum() / area.sum()), good_side_population_1990=float(Pp.sum()),
                world_population_grid_1990=float(pop.sum()),
-               nominal=dict(area_mean_probability=float((P * A).sum() / A.sum()),
-                            population_mean_probability=float((P * Pp).sum() / Pp.sum()),
-                            max_probability=float(P.max()),
-                            expected_people_if_everyone_outdoors_clear_sky=float((P * Pp).sum())))
-    # Monte Carlo over person and atmosphere parameters
-    mc = []
-    for i in range(N_MC):
+               population_weighted_cloud_opacity=float((cloud * Pp).sum() / Pp.sum()))
+    nominal = dict(rho=0.30, h=1.65, r=0.15, a_top=0.10, tau_a550=0.10)
+    lc_nom = lam_cells(**nominal); P_nom = -np.expm1(-lc_nom)
+    res["nominal_parameters"] = nominal
+    res["nominal_reference"] = dict(area_mean_probability=float((P_nom * A).sum() / A.sum()),
+                                    population_mean_probability=float((P_nom * Pp).sum() / Pp.sum()),
+                                    max_probability=float(P_nom.max()),
+                                    expected_people_if_everyone_outdoors_clear_sky=float((P_nom * Pp).sum()))
+    cities = {"Manila": (14.6, 121.0), "Shanghai": (31.2, 121.5), "Tokyo": (35.7, 139.7), "Sydney": (-33.9, 151.2),
+              "Jakarta": (-6.2, 106.8), "Hong Kong": (22.3, 114.2), "Beijing": (39.9, 116.4), "Perth": (-31.95, 115.86)}
+    cidx = {}
+    for name, (la, lo) in cities.items():
+        i = int((la + 90) / RES); j = int((lo + 180) / RES)
+        m = np.zeros_like(sel); m[i, j] = True
+        cidx[name] = (i, j, int(np.where(m[sel])[0][0]) if sel[i, j] else None)
+    inh = Pp > 1000
+    # Monte Carlo over person, atmosphere and behaviour parameters
+    mc, maps, cityv, best_any, best_inh = [], [], {c: [] for c in cities}, [], []
+    for it in range(N_MC):
         p = dict(rho=rng.uniform(0.10, 0.50), h=rng.uniform(1.50, 1.80), r=rng.uniform(0.12, 0.18), a_top=rng.uniform(0.07, 0.15),
                  tau_a550=rng.uniform(0.05, 0.30))
-        thr_scale = rng.normal(1.0, 0.05)                 # optics/filter transmission data, aperture
+        thr_scale = rng.normal(1.0, 0.05)                 # optics/filter/vidicon response data, aperture
         Pi = -np.expm1(-lam_cells(**p) * thr_scale)
-        f_out = rng.uniform(0.05, 0.30)                   # fraction of people outdoors (06-09 local time)
-        f_clear = rng.uniform(0.3, 0.7); Tc = rng.uniform(0.2, 0.5)
-        cloud_factor = f_clear + (1 - f_clear) * Tc ** 2
+        f_out = rng.uniform(0.05, 0.30)                   # fraction of people outdoors (06-10 local time, weekday)
+        Tc = rng.uniform(0.2, 0.5)                        # one-way diffuse transmission of an overcast cloud deck
+        cf = (1 - cloud) + cloud * Tc ** 2                # per-cell factor from the real cloud field
         mc.append([(Pi * A).sum() / A.sum(), (Pi * Pp).sum() / Pp.sum(), (Pi * Pp).sum(),
-                   (Pi * Pp).sum() * f_out * cloud_factor])
+                   (Pi * Pp * cf).sum() * f_out])
+        maps.append(Pi.astype(np.float32))
+        for c, (i, j, k) in cidx.items():
+            if k is not None: cityv[c].append(Pi[k])
+        best_any.append(Pi.max()); best_inh.append(Pi[inh].max())
     mc = np.array(mc)
     q = lambda a: dict(median=float(np.median(a)), p16=float(np.percentile(a, 16)), p84=float(np.percentile(a, 84)),
                        p2_5=float(np.percentile(a, 2.5)), p97_5=float(np.percentile(a, 97.5)))
     res["monte_carlo"] = dict(n=N_MC, area_mean_probability=q(mc[:, 0]), population_mean_probability=q(mc[:, 1]),
                               expected_people_everyone_outdoors_clear=q(mc[:, 2]),
-                              expected_people_realistic=q(mc[:, 3]))
-    # per-person photon budget for a reference person at the best spot, and at Manila
-    best = np.argmax(lc); res["best_location_anywhere"] = dict(lat=float(LAT[sel][best]), lon=float(LON[sel][best]), expected_photons=float(lc[best]))
-    inh = np.where(Pp > 1000, lc, -1); b = np.argmax(inh)
-    res["best_inhabited_cell"] = dict(lat=float(LAT[sel][b]), lon=float(LON[sel][b]), expected_photons=float(lc[b]), population_1990=float(Pp[b]))
-    for name, la, lo in [("Manila", 14.6, 121.0), ("Shanghai", 31.2, 121.5), ("Tokyo", 35.7, 139.7), ("Sydney", -33.9, 151.2),
-                         ("Jakarta", -6.2, 106.8), ("Hong Kong", 22.3, 114.2), ("Beijing", 39.9, 116.4), ("Perth", -31.95, 115.86)]:
-        i = int((la + 90) / RES); j = int((lo + 180) / RES)
-        m = np.zeros_like(sel); m[i, j] = True
-        if sel[i, j]:
-            k = np.where(m[sel])[0][0]; res.setdefault("cities", {})[name] = dict(expected_photons=float(lc[k]), probability=float(P[k]),
-                                                                              sun_elevation_deg=float(90 - frames[0]["z0"][i, j]),
-                                                                              voyager_elevation_deg=float(90 - frames[0]["z"][i, j]))
+                              expected_people_realistic=q(mc[:, 3]),
+                              max_probability_anywhere=q(best_any), max_probability_inhabited_cell=q(best_inh))
+    med = np.median(np.array(maps), axis=0)
+    b = np.argmax(med); res["best_location_anywhere"] = dict(lat=float(LAT[sel][b]), lon=float(LON[sel][b]))
+    b = np.argmax(np.where(inh, med, -1))
+    res["best_inhabited_cell"] = dict(lat=float(LAT[sel][b]), lon=float(LON[sel][b]), population_1990=float(Pp[b]))
+    res["cities"] = {}
+    for c, (i, j, k) in cidx.items():
+        d = dict(sun_elevation_deg=float(90 - frames[0]["z0"][i, j]), voyager_elevation_deg=float(90 - frames[0]["z"][i, j]))
+        if k is None:
+            d["on_good_side"] = False
         else:
-            res.setdefault("cities", {})[name] = dict(on_good_side=False, sun_elevation_deg=float(90 - frames[0]["z0"][i, j]))
+            d.update(probability=q(cityv[c]), nominal_reference=float(P_nom[k]))
+        res["cities"][c] = d
     save_json(res, "probability.json")
-    full = np.full(LAT.shape, np.nan); full[sel] = P; np.save(RESULTS / "probability_map.npy", full)
-    print(json.dumps({k: res[k] for k in ("nominal", "monte_carlo", "best_location_anywhere", "best_inhabited_cell", "cities")}, indent=1))
+    full = np.full(LAT.shape, np.nan); full[sel] = med; np.save(RESULTS / "probability_map.npy", full)
+    print(json.dumps({k: res[k] for k in ("nominal_reference", "monte_carlo", "best_location_anywhere", "best_inhabited_cell", "cities")}, indent=1))
 
 if __name__ == "__main__":
     main()

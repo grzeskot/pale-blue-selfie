@@ -1,22 +1,22 @@
 {
   "Sydney": {
-    "route_B_ratio_to_measured_earth": 7.247433117726926e-10,
-    "route_A_model": 7.61768583319988e-10,
-    "B_over_A": 0.9513956438241001
+    "route_B_ratio_to_measured_earth": 3.7716883135031017e-10,
+    "route_A_model": 3.741722454617785e-10,
+    "B_over_A": 1.0080085733906679
   },
   "Tokyo": {
-    "route_B_ratio_to_measured_earth": 5.513635503597391e-10,
-    "route_A_model": 5.928560615659664e-10,
-    "B_over_A": 0.9300125040526208
+    "route_B_ratio_to_measured_earth": 2.780904587305532e-10,
+    "route_A_model": 2.78220045234419e-10,
+    "B_over_A": 0.9995342301675043
   },
   "Manila": {
-    "route_B_ratio_to_measured_earth": 1.4020735433983207e-10,
-    "route_A_model": 1.596956327357539e-10,
-    "B_over_A": 0.877966115528226
+    "route_B_ratio_to_measured_earth": 6.84541022296095e-11,
+    "route_A_model": 7.132806558978791e-11,
+    "B_over_A": 0.9597078185646202
   },
   "Perth": {
-    "route_B_ratio_to_measured_earth": 6.393078801325691e-10,
-    "route_A_model": 6.899810821661941e-10,
-    "B_over_A": 0.926558563207941
+    "route_B_ratio_to_measured_earth": 3.1694784242996684e-10,
+    "route_A_model": 3.154517122036267e-10,
+    "B_over_A": 1.0047428185312064
   }
 }

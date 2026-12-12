@@ -6,8 +6,9 @@ Definitions
   X        : sum over pixels of (I/F) * pixel solid angle  [sr]
              (I/F)_pix = dDN_pix / (omega0 * t) * (r_sun / 5.2 AU)^2       (Danielson et al. 1981, eqs. 5-6)
   pPhi     : X / (pi R^2 / Delta^2) = disk-integrated reflectance (geometric albedo x phase function)
-  photons  : photons from Earth that reached the vidicon target in one exposure, i.e. that passed the
-             telescope optics and the filter (Danielson Table 4 transmissions; AM0 solar spectrum ASTM E-490/G173)
+  photons  : photons from Earth that the camera could register in one exposure: passed the telescope optics
+             and the filter, weighted by the vidicon's relative spectral response (Danielson Table 4;
+             AM0 solar spectrum ASTM G173-03). Upper bound on photoelectrons (absolute QE unknown, <= 1).
 """
 import json, numpy as np, spiceypy as sp
 from scipy import ndimage as nd
@@ -98,20 +99,28 @@ def am0():
     return s.index.values.astype(float), s.values
 
 def band_photons(filt, X, r_sun_au, t_s):
-    """Photons reaching the vidicon in one exposure for a source of integrated reflectance X [sr]
-    with a solar-like spectrum (flat reflectance inside the band)."""
+    """Photons from a source of integrated reflectance X [sr] with a solar-like spectrum (flat reflectance
+    inside the band) in one exposure.
+      photons_registrable : passed optics + filter AND weighted by the vidicon's relative spectral response
+                            (Danielson Table 4, peak = 1). This is the number of photons the camera could have
+                            registered; it is an upper bound on photoelectrons because absolute QE <= 1.
+      photons_through_optics_350_650nm : passed optics + filter between 350 and 650 nm, no detector weighting
+                            (the v0.1 definition; diagnostic only).
+    """
     lam, S = am0()
     w = np.arange(350, 651, 1.0)
     S = np.interp(w, lam, S) / r_sun_au ** 2                      # W m-2 nm-1 at the body
     opt = np.interp(w, T4[:, 0], T4[:, 2]); flt = np.interp(w, T4[:, 0], T4[:, FCOL[filt]])
-    F = X / np.pi * S                                             # W m-2 nm-1 at the spacecraft
-    A = np.pi / 4 * (NA_FOCAL_MM / NA_FNUMBER_NOMINAL / 1000) ** 2  # m^2, f/8.5 entrance pupil
-    nph = F * w * 1e-9 / (H * C)                                  # photons s-1 m-2 nm-1
-    at_aperture_inband = A * t_s * np.sum(nph * flt)              # through the filter only (diagnostic)
-    at_detector = A * t_s * np.sum(nph * opt * flt)
     vid = np.interp(w, T4[:, 0], T4[:, 1])
+    F = X / np.pi * S                                             # W m-2 nm-1 at the spacecraft
+    # entrance pupil of f/8.5; the Cassegrain central obstruction is assumed to be inside the Table 4
+    # 'optics' transmission (f/8.5 with optics ~0.49 reproduces the measured T/12.11)
+    A = np.pi / 4 * (NA_FOCAL_MM / NA_FNUMBER_NOMINAL / 1000) ** 2
+    nph = F * w * 1e-9 / (H * C)                                  # photons s-1 m-2 nm-1
+    registrable = A * t_s * np.sum(nph * opt * flt * vid)
+    optics_only = A * t_s * np.sum(nph * opt * flt)
     eff_wl = np.sum(w * S * opt * flt * vid) / np.sum(S * opt * flt * vid)
-    return dict(photons_at_detector=float(at_detector), photons_entering_aperture_in_band=float(at_aperture_inband),
+    return dict(photons_registrable=float(registrable), photons_through_optics_350_650nm=float(optics_only),
                 effective_wavelength_nm=float(eff_wl), aperture_area_m2=A)
 
 # Independent prior for Earth: Robinson (2025, PSJ) "Inferring and Interpreting the Visual Geometric Albedo and
@@ -161,9 +170,9 @@ def main():
         prior = ROBINSON_P[f] * hg_phase(g["phase_angle_deg"])
         out["earth"][s] = dict(pPhi_prior_Robinson2025=prior, filter=f, exposure_s=t, photometry=ph, dDN=dn, dDN_sigma=sdn, snr=dn / sdn,
                                X_sr=X, X_sigma_sr=sdn * k, pPhi=X / disk, pPhi_sigma=sdn * k / disk,
-                               **bp, photons_at_detector_sigma_stat=bp["photons_at_detector"] * sdn / dn)
+                               **bp, photons_registrable_sigma_stat=bp["photons_registrable"] * sdn / dn)
         print(f"Earth {f:6s} pos ({ph['line']:.1f},{ph['sample']:.1f})  dDN(r={ADOPTED_R})={dn:5.1f}+-{sdn:4.1f} "
-              f"pPhi={X/disk:.3f}+-{sdn*k/disk:.3f} (prior {prior:.3f})  photons@detector={bp['photons_at_detector']:.3e}  "
+              f"pPhi={X/disk:.3f}+-{sdn*k/disk:.3f} (prior {prior:.3f})  photons_registrable={bp['photons_registrable']:.3e}  "
               f"CoG-bias={ {k2: round(v - ph['empty_aperture_bias'][k2],1) for k2, v in ph['curve_of_growth'].items()} } "
               f"noise={ {k2: round(v,1) for k2, v in ph['empty_aperture_sigma'].items()} } ray-offset={ph['offset_from_ray_centre_px']:.1f}")
     # ---- Jupiter: same pipeline, compare with Mallama & Hilton (2018) V magnitude (eq. 9, Mayorga et al. 2016) ----

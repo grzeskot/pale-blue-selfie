@@ -15,8 +15,8 @@ def main():
     ax.add_feature(cf.LAND, color="0.85"); ax.add_feature(cf.OCEAN, color="0.95"); ax.coastlines(lw=0.5)
     with np.errstate(divide="ignore"):
         m = ax.pcolormesh(lon, lat, np.log10(P), transform=ccrs.PlateCarree(), cmap="viridis", vmin=-12, vmax=-9, alpha=0.85)
-    plt.colorbar(m, ax=ax, shrink=0.7, label="log10 P(a person standing outdoors is in the picture)")
-    ax.set_title("Probability that a photon reflected by one person\nwas recorded in the three Pale Blue Dot frames (clear sky)")
+    plt.colorbar(m, ax=ax, shrink=0.7, label="log10 P(person in the picture)")
+    ax.set_title("Probability that a photon reflected by one person\ncould be registered in the three Pale Blue Dot frames\n(outdoors, clear sky; Monte Carlo median)")
     plt.savefig(FIGURES / "probability_map.png", dpi=120, bbox_inches="tight")
     ph = json.load(open(RESULTS / "photometry.json"))["earth"]
     fig, ax = plt.subplots(figsize=(6, 4))

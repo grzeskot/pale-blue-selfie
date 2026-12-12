@@ -1,4 +1,10 @@
 {
+  "grid_deg": 0.5,
+  "basis": "All headline values are Monte Carlo medians with 16-84 % (68 %) ranges; 'nominal' values (single parameter set) are given for reference only.",
+  "good_side_area_fraction": 0.27070758287308716,
+  "good_side_population_1990": 1048390951.4371847,
+  "world_population_grid_1990": 5316175894.827013,
+  "population_weighted_cloud_opacity": 0.3588192753414371,
   "nominal_parameters": {
     "rho": 0.3,
     "h": 1.65,
@@ -6,104 +12,155 @@
     "a_top": 0.1,
     "tau_a550": 0.1
   },
-  "grid_deg": 0.5,
-  "good_side_area_fraction": 0.27070758287308716,
-  "good_side_population_1990": 1048390951.4371847,
-  "world_population_grid_1990": 5316175894.827013,
-  "nominal": {
-    "area_mean_probability": 4.890563334432758e-10,
-    "population_mean_probability": 2.1102886718439383e-10,
-    "max_probability": 9.165319961760565e-10,
-    "expected_people_if_everyone_outdoors_clear_sky": 0.22124075484815792
+  "nominal_reference": {
+    "area_mean_probability": 2.2639245960861262e-10,
+    "population_mean_probability": 9.019216961092296e-11,
+    "max_probability": 4.3269704698243846e-10,
+    "expected_people_if_everyone_outdoors_clear_sky": 0.09455665451057946
   },
   "monte_carlo": {
     "n": 400,
     "area_mean_probability": {
-      "median": 3.541135534100338e-10,
-      "p16": 1.958588602578365e-10,
-      "p84": 5.530662411674482e-10,
-      "p2_5": 1.0083062686097142e-10,
-      "p97_5": 8.662428766271009e-10
+      "median": 1.6132283778453293e-10,
+      "p16": 9.191329547412941e-11,
+      "p84": 2.716854938474432e-10,
+      "p2_5": 5.169378302198223e-11,
+      "p97_5": 4.1122938979894807e-10
     },
     "population_mean_probability": {
-      "median": 1.232326910414359e-10,
-      "p16": 6.490155856252872e-11,
-      "p84": 2.2489558172929017e-10,
-      "p2_5": 3.2236865674113855e-11,
-      "p97_5": 3.904806297808732e-10
+      "median": 5.4392536810305756e-11,
+      "p16": 2.920966943147849e-11,
+      "p84": 1.0605871842927991e-10,
+      "p2_5": 1.615748579686492e-11,
+      "p97_5": 1.7740172777899178e-10
     },
     "expected_people_everyone_outdoors_clear": {
-      "median": 0.1291960382090956,
-      "p16": 0.06804220673112565,
-      "p84": 0.23577849290318964,
-      "p2_5": 0.03379683827543694,
-      "p97_5": 0.4093763589737607
+      "median": 0.05702464341763855,
+      "p16": 0.03062315312643338,
+      "p84": 0.11119100072228123,
+      "p2_5": 0.01693936190740801,
+      "p97_5": 0.18598636617281764
     },
     "expected_people_realistic": {
-      "median": 0.011110729157068108,
-      "p16": 0.004387210079828768,
-      "p84": 0.02475159607405163,
-      "p2_5": 0.002098870183480555,
-      "p97_5": 0.04617165793705725
+      "median": 0.005503189160964612,
+      "p16": 0.0023546184878295894,
+      "p84": 0.012753238695185366,
+      "p2_5": 0.0008701144806628361,
+      "p97_5": 0.024520697421712603
+    },
+    "max_probability_anywhere": {
+      "median": 3.374790311204784e-10,
+      "p16": 1.8575031917956425e-10,
+      "p84": 5.356715396842789e-10,
+      "p2_5": 1.0753985228123755e-10,
+      "p97_5": 7.916964209502929e-10
+    },
+    "max_probability_inhabited_cell": {
+      "median": 3.2799761806333894e-10,
+      "p16": 1.8419176071516321e-10,
+      "p84": 5.173778058217287e-10,
+      "p2_5": 1.0425305980485871e-10,
+      "p97_5": 7.523820680262899e-10
     }
   },
   "best_location_anywhere": {
-    "lat": 46.75,
-    "lon": 176.25,
-    "expected_photons": 9.165319965960719e-10
+    "lat": 39.25,
+    "lon": 171.75
   },
   "best_inhabited_cell": {
-    "lat": -42.25,
-    "lon": 145.75,
-    "expected_photons": 8.534328010019684e-10,
-    "population_1990": 2312.430404081242
+    "lat": -38.25,
+    "lon": 140.75,
+    "population_1990": 1251.7668665140532
   },
   "cities": {
     "Manila": {
-      "expected_photons": 1.596956327357539e-10,
-      "probability": 1.5969563272300255e-10,
       "sun_elevation_deg": 11.321208403221476,
-      "voyager_elevation_deg": 83.86727767897973
+      "voyager_elevation_deg": 83.86727767897973,
+      "probability": {
+        "median": 4.736968092539863e-11,
+        "p16": 2.525018829711457e-11,
+        "p84": 8.59184767869246e-11,
+        "p2_5": 1.3423538613686646e-11,
+        "p97_5": 1.366512460749841e-10
+      },
+      "nominal_reference": 7.132806558978791e-11
     },
     "Shanghai": {
-      "expected_photons": 2.2679450712911948e-10,
-      "probability": 2.267945071034016e-10,
       "sun_elevation_deg": 6.517220399905966,
-      "voyager_elevation_deg": 69.31106178370463
+      "voyager_elevation_deg": 69.31106178370463,
+      "probability": {
+        "median": 4.673583213364985e-11,
+        "p16": 2.2427001398872693e-11,
+        "p84": 1.0185493487987082e-10,
+        "p2_5": 1.1359385818985985e-11,
+        "p97_5": 1.7931301527846484e-10
+      },
+      "nominal_reference": 9.148284675176931e-11
     },
     "Tokyo": {
-      "expected_photons": 5.928560615659664e-10,
-      "probability": 5.928560613902272e-10,
       "sun_elevation_deg": 18.091246405164114,
-      "voyager_elevation_deg": 57.45258371540485
+      "voyager_elevation_deg": 57.45258371540485,
+      "probability": {
+        "median": 1.972693273296278e-10,
+        "p16": 1.137439002907706e-10,
+        "p84": 3.2991300003375174e-10,
+        "p2_5": 6.297287319096811e-11,
+        "p97_5": 4.99187715708771e-10
+      },
+      "nominal_reference": 2.78220045234419e-10
     },
     "Sydney": {
-      "expected_photons": 7.61768583319988e-10,
-      "probability": 7.617685830298423e-10,
       "sun_elevation_deg": 44.90576912543658,
-      "voyager_elevation_deg": 33.95383941846266
+      "voyager_elevation_deg": 33.95383941846266,
+      "probability": {
+        "median": 2.896723159417208e-10,
+        "p16": 1.6759668936850794e-10,
+        "p84": 4.663822968614009e-10,
+        "p2_5": 9.66332988003662e-11,
+        "p97_5": 6.541118823344625e-10
+      },
+      "nominal_reference": 3.741722454617785e-10
     },
     "Jakarta": {
-      "expected_photons": 8.074389426351684e-11,
-      "probability": 8.074389426025705e-11,
       "sun_elevation_deg": 2.563704808164104,
-      "voyager_elevation_deg": 70.19794771665094
+      "voyager_elevation_deg": 70.19794771665094,
+      "probability": {
+        "median": 1.0021231974998904e-11,
+        "p16": 2.956101803088945e-12,
+        "p84": 3.148795699999289e-11,
+        "p2_5": 1.284596608336571e-12,
+        "p97_5": 6.285422153699203e-11
+      },
+      "nominal_reference": 2.8155784311372737e-11
     },
     "Hong Kong": {
-      "expected_photons": 6.438056683361815e-11,
-      "probability": 6.438056683154573e-11,
       "sun_elevation_deg": 2.839077768089737,
-      "voyager_elevation_deg": 78.84420520856762
+      "voyager_elevation_deg": 78.84420520856762,
+      "probability": {
+        "median": 8.437178482681523e-12,
+        "p16": 2.5691488052285306e-12,
+        "p84": 2.5478519515951852e-11,
+        "p2_5": 1.1447190106577163e-12,
+        "p97_5": 5.078773584976794e-11
+      },
+      "nominal_reference": 2.2616845573489882e-11
     },
     "Beijing": {
-      "on_good_side": false,
-      "sun_elevation_deg": -0.415349460634971
+      "sun_elevation_deg": -0.415349460634971,
+      "voyager_elevation_deg": 61.483675300095015,
+      "on_good_side": false
     },
     "Perth": {
-      "expected_photons": 6.899810821661941e-10,
-      "probability": 6.899810819281572e-10,
       "sun_elevation_deg": 15.449121720676914,
-      "voyager_elevation_deg": 47.01473131467421
+      "voyager_elevation_deg": 47.01473131467421,
+      "probability": {
+        "median": 2.0998492996773388e-10,
+        "p16": 1.1622092587753873e-10,
+        "p84": 3.701471225577437e-10,
+        "p2_5": 6.66893386975724e-11,
+        "p97_5": 5.753704607083417e-10
+      },
+      "nominal_reference": 3.154517122036267e-10
     }
   }
 }

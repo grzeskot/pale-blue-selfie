@@ -42,11 +42,11 @@
       "X_sigma_sr": 8.727778426042381e-14,
       "pPhi": 0.0990009159571362,
       "pPhi_sigma": 0.02509616578591987,
-      "photons_at_detector": 176642.53657148854,
-      "photons_entering_aperture_in_band": 436236.39910261723,
+      "photons_registrable": 162834.13950982565,
+      "photons_through_optics_350_650nm": 176642.53657148854,
       "effective_wavelength_nm": 414.3469277509994,
       "aperture_area_m2": 0.02453644372789305,
-      "photons_at_detector_sigma_stat": 44777.87240436079
+      "photons_registrable_sigma_stat": 41277.52275055213
     },
     "055590.006": {
       "pPhi_prior_Robinson2025": 0.065673878312262,
@@ -90,11 +90,11 @@
       "X_sigma_sr": 7.611754194355344e-14,
       "pPhi": 0.07071633233039537,
       "pPhi_sigma": 0.021887099189824618,
-      "photons_at_detector": 381780.51147384004,
-      "photons_entering_aperture_in_band": 838603.6793957312,
+      "photons_registrable": 143534.6284585641,
+      "photons_through_optics_350_650nm": 381780.51147384004,
       "effective_wavelength_nm": 566.9356992588594,
       "aperture_area_m2": 0.02453644372789305,
-      "photons_at_detector_sigma_stat": 118163.1972134717
+      "photons_registrable_sigma_stat": 44424.767896183854
     },
     "055590.007": {
       "pPhi_prior_Robinson2025": 0.08049157073719237,
@@ -138,11 +138,11 @@
       "X_sigma_sr": 7.707638598300486e-14,
       "pPhi": 0.07597036318599931,
       "pPhi_sigma": 0.02216279769730445,
-      "photons_at_detector": 211533.5970148294,
-      "photons_entering_aperture_in_band": 435965.2995907012,
+      "photons_registrable": 161534.9622598718,
+      "photons_through_optics_350_650nm": 211533.5970148294,
       "effective_wavelength_nm": 481.3475230746179,
       "aperture_area_m2": 0.02453644372789305,
-      "photons_at_detector_sigma_stat": 61710.59502959938
+      "photons_registrable_sigma_stat": 47124.5172389412
     }
   },
   "jupiter_check": {

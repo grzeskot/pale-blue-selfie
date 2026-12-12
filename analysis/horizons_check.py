@@ -4,7 +4,8 @@ Horizons ObsSub-LAT/LON for Earth is the geodetic latitude of the point where th
 Earth-centre -> observer pierces the ellipsoid (= our 'intercept' convention).
 The raw Horizons answer is stored in results/horizons_raw_*.txt.
 """
-import json, re, urllib.parse, urllib.request
+import json
+import time, re, urllib.parse, urllib.request
 from common import *
 
 API = "https://ssd.jpl.nasa.gov/api/horizons.api"
@@ -13,8 +14,15 @@ def query(t):
     p = dict(format="text", COMMAND="'399'", CENTER="'500@-31'", MAKE_EPHEM="'YES'", EPHEM_TYPE="'OBSERVER'",
              TLIST=f"'{t}'", TIME_TYPE="'UT'", QUANTITIES="'1,10,13,14,15,19,20,24'", ANG_FORMAT="'DEG'",
              EXTRA_PREC="'YES'", CSV_FORMAT="'YES'")
-    with urllib.request.urlopen(API + "?" + urllib.parse.urlencode(p), timeout=120) as r:
-        return r.read().decode()
+    url = API + "?" + urllib.parse.urlencode(p)
+    for attempt in range(5):  # the API occasionally resets connections; retry with backoff
+        try:
+            with urllib.request.urlopen(url, timeout=120) as r:
+                return r.read().decode()
+        except OSError:
+            if attempt == 4:
+                raise
+            time.sleep(2 ** (attempt + 1))
 
 def main():
     geo = json.load(open(RESULTS / "geometry.json"))["primary"]

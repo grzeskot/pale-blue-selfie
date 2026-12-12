@@ -35,9 +35,9 @@ def main():
             leff = ph[s]["effective_wavelength_nm"]
             tau = P.tau_rayleigh(leff) + nom["tau_a550"] * (leff / 550) ** -1.3
             T = np.exp(-tau * (P.kasten_young(z0) + P.kasten_young(z)))
-            tot += float((ph[s]["photons_at_detector"] * nom["rho"] * geomA * T / (ph[s]["X_sr"] * (g["distance_km"] * 1e3) ** 2)).item())
-        out[city] = dict(route_B_ratio_to_measured_earth=tot, route_A_model=prob["cities"][city]["expected_photons"],
-                         B_over_A=tot / prob["cities"][city]["expected_photons"])
+            tot += float((ph[s]["photons_registrable"] * nom["rho"] * geomA * T / (ph[s]["X_sr"] * (g["distance_km"] * 1e3) ** 2)).item())
+        out[city] = dict(route_B_ratio_to_measured_earth=tot, route_A_model=prob["cities"][city]["nominal_reference"],
+                         B_over_A=tot / prob["cities"][city]["nominal_reference"])
         print(city, out[city])
     save_json(out, "crosscheck_ratio.json")
 

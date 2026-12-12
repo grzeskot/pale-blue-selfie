@@ -33,7 +33,7 @@ API SOURCE: NASA/JPL Horizons API
 
 
 *******************************************************************************
-Ephemeris / API_USER Sat Dec 12 07:50:53 2026 Pasadena, USA      / Horizons    
+Ephemeris / API_USER Sat Dec 12 08:21:31 2026 Pasadena, USA      / Horizons    
 *******************************************************************************
 Target body name: Earth (399)                     {source: VOYAGER_1_ST+REFIT2022_M}
 Center body name: Voyager 1 (spacecraft) (-31)    {source: VOYAGER_1_ST+REFIT2022_M}
