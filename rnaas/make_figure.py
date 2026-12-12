@@ -16,7 +16,7 @@ geo = json.load(open(RESULTS / "geometry.json"))["primary"]["055590.004"]
 P = np.load(RESULTS / "probability_map.npy")
 RES = json.load(open(RESULTS / "probability.json"))["grid_deg"]
 lat = np.arange(-90 + RES / 2, 90, RES); lon = np.arange(-180 + RES / 2, 180, RES)
-clon, clat = geo["subV1_nearpoint_lon_deg_east"], geo["subV1_nearpoint_geodetic_lat_deg"]
+clon, clat = geo["subV1_intercept_lon_deg_east"], geo["subV1_intercept_geodetic_lat_deg"]  # 11.31 N geodetic, as in the text
 proj = ccrs.NearsidePerspective(central_longitude=clon, central_latitude=clat, satellite_height=3.6e8)
 
 plt.rcParams.update({"font.size": 9})

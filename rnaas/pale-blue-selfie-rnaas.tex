@@ -19,15 +19,14 @@
 \email{AUTHOR-EMAIL-PLACEHOLDER}
 
 \begin{abstract}
-Basic facts about the Pale Blue Dot, Voyager~1's 1990 February 14 image of Earth from 40.48\,au, are often quoted
-inconsistently. I re-analyze the three raw narrow-angle frames with SPICE geometry. Earth was seen
-at a phase angle of $82.54^\circ$, so 56.5\% of its disk was sunlit: not a crescent. The sub-spacecraft point at the
-first (violet) exposure was $11.31^\circ$\,N, $116.09^\circ$\,E (geodetic), at 06:42 local solar time. Earth is
-detected at 3.2--3.9$\sigma$ per frame, with disk-integrated reflectances matching an independent phase-curve
-model within $1\sigma$. At most $\approx4.7\times10^5$ photons from Earth could be
-registered in the three exposures. For a person outdoors under a clear sky on the sunlit side facing Voyager, the
-probability that one of them was reflected by that person is of order one in 18 billion; with real clouds
-and realistic time spent outdoors, the chance that anybody is in the image is $\sim$0.5\%.
+Basic facts of Voyager~1's Pale Blue Dot image (1990 February 14, 40.48\,au) are often quoted inconsistently. I
+re-analyze the three raw frames with SPICE geometry. Earth was seen at a phase angle of $82.54^\circ$, so 56.5\% of
+its disk was sunlit. The sub-spacecraft point at the first (violet) exposure was $11.31^\circ$\,N, $116.09^\circ$\,E
+(geodetic), at 06:42 local solar time. Earth is detected at 3.2--3.9$\sigma$ per frame; its reflectance matches an
+independent model within $1\sigma$. At most $\approx4.7\times10^5$ photons from Earth could be registered in the
+three exposures. For a person outdoors under a clear sky on the sunlit side facing Voyager, the probability that one
+was reflected by them is of order one in 18 billion; with real clouds and realistic time spent outdoors, the chance
+that anybody is in the image is $\sim$0.5\%.
 \end{abstract}
 
 \keywords{Earth (planet) --- Voyager --- Photometry --- Planetary phase curves}
@@ -65,9 +64,9 @@ calibration uncertainty.
 
 \section{Photons}
 
-Integrating the measured reflectance over the solar spectrum, telescope aperture, optics and filter transmission and
+Integrating the measured reflectance over the solar spectrum (ASTM G173-03), telescope aperture, optics and filter transmission and
 the vidicon's relative spectral sensitivity \citep{danielson1981} gives $1.6\times10^5$ (violet), $1.4\times10^5$
-(green) and $1.6\times10^5$ (blue) photons, $\approx4.7\times10^5$ in total ($\pm30\%$ statistical, $\pm20\%$
+(green) and $1.6\times10^5$ (blue) photons, $\approx4.7\times10^5$ in total ($\pm16\%$ statistical, $\pm20\%$
 systematic). This is an upper bound on the photons that produced signal, because the vidicon's absolute quantum
 efficiency ($\le1$) is not known.
 
@@ -109,7 +108,7 @@ drafted this note; a separate Claude instance reviewed the analysis independentl
 directed the work and takes responsibility for the content.
 \end{acknowledgments}
 
-\software{SpiceyPy/CSPICE \citep{acton1996}, NumPy, SciPy, Matplotlib, Cartopy, pvlib}
+\software{SpiceyPy/CSPICE \citep{acton1996}, NumPy, SciPy, Matplotlib, Cartopy with Natural Earth data, pvlib}
 
 \begin{thebibliography}{}
 \bibitem[Acton(1996)]{acton1996} Acton, C.~H. 1996, P\&SS, 44, 65

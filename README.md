@@ -45,6 +45,5 @@ Pale Blue Dot image*, version 1.0.0, Zenodo, doi:10.5281/zenodo.XXXXXXX (DOI ass
 
 ## Licence
 
-Code (`analysis/`, `rnaas/*.py`): MIT, see [`LICENSE`](LICENSE). Text, figures and numerical results (`docs/`,
-`paper/`, `rnaas/`, `figures/`, `results/`): CC BY 4.0, see [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt).
-Input data keep their own licences (above).
+All material in this repository (code, text, figures and numerical results) is licensed under CC BY 4.0, see
+[`LICENSE`](LICENSE). Input data keep their own licences (above).

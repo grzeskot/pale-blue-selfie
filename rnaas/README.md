@@ -36,7 +36,7 @@ order-of-magnitude estimates.
        The draft was test-compiled only with AASTeX 6.3.1.
 7. [ ] Choose UAT keywords in the submission system (the `\keywords` line is a placeholder; the AAS asks for
        Unified Astronomy Thesaurus concepts).
-8. [ ] Check the AI disclosure paragraph describes the work truthfully.
+8. [ ] Check the AI disclosure paragraph describes the work truthfully, and declare the AI use in the submission form too.
 9. [ ] Submit at aas.msubmit.net: article type "Research Note", upload `.tex` + `figure1.pdf` (or the PDF built
        on Overleaf).
 10. [ ] After publication: add the RNAAS DOI to `README.md`, `CITATION.cff` (`preferred-citation`) and
