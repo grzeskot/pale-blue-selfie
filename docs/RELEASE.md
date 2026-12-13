@@ -16,6 +16,9 @@ still used by GitHub's "Cite this repository" button). Only the repository owner
 
 ## Each release
 
+Zenodo takes the version number from the release tag (`.zenodo.json` deliberately has no `version` field).
+Before tagging, set `version:` in `CITATION.cff` to the new number.
+
 1. On GitHub: Releases → "Draft a new release" → tag `v1.0.0` on `main`, title
    `Pale Blue Selfie v1.0.0`, short notes (e.g. "Analysis v0.2.1 (reviewed), technical write-up, RNAAS draft").
    Press **Publish release**.
