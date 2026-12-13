@@ -28,13 +28,14 @@ order-of-magnitude estimates.
 1. [ ] Read the whole note. You are the sole author and take responsibility for every statement.
 2. [ ] Decide the author line. The journal needs real people; the AI is disclosed, not listed. Add co-authors only
        if real people contributed.
-3. [ ] Replace `AUTHOR-EMAIL-PLACEHOLDER`; check the affiliation ("Independent researcher"). ORCID added.
+3. [x] E-mail and ORCID added; affiliation "Independent researcher".
 4. [x] Zenodo release v1.0.0 done (2026-12-13): concept DOI 10.5281/zenodo.25149986 (in the note), version DOI 10.5281/zenodo.25149987.
-5. [ ] GitHub repository public (the note and Zenodo point to it).
-6. [ ] Compile with AASTeX v7 (Overleaf), check it fits and the figure is on one page with its caption.
-       The draft was test-compiled only with AASTeX 6.3.1.
-7. [ ] Choose UAT keywords in the submission system (the `\keywords` line is a placeholder; the AAS asks for
-       Unified Astronomy Thesaurus concepts).
+5. [x] GitHub repository public (the note and Zenodo point to it).
+6. [x] Compiles with AASTeX v7.0.1 (`aastex701.cls` 2025/05/09, from github.com/AASJournals/AASTeX7): 3 pages,
+       figure and caption on one page. Overleaf: upload `rnaas-overleaf.zip` (project files) as a new project.
+7. [x] UAT keywords in the note, checked against the official UAT (astrothesaurus/UAT, 2026-12-13):
+       Earth (planet) 439, Photometry 1234, Phase angle 1217, Albedo 2321, Space probes 1545,
+       Astronomy data analysis 1858. Enter the same ones in the submission form.
 8. [ ] Check the AI disclosure paragraph describes the work truthfully, and declare the AI use in the submission form too.
 9. [ ] Submit at aas.msubmit.net: article type "Research Note", upload `.tex` + `figure1.pdf` (or the PDF built
        on Overleaf).
