@@ -28,8 +28,7 @@ order-of-magnitude estimates.
 1. [ ] Read the whole note. You are the sole author and take responsibility for every statement.
 2. [ ] Decide the author line. The journal needs real people; the AI is disclosed, not listed. Add co-authors only
        if real people contributed.
-3. [ ] Replace `AUTHOR-EMAIL-PLACEHOLDER`; check the affiliation ("Independent researcher"); add your ORCID
-       (`\author[orcid=0000-...]{Grzegorz Kot}` in AASTeX v7) if you have one.
+3. [ ] Replace `AUTHOR-EMAIL-PLACEHOLDER`; check the affiliation ("Independent researcher"). ORCID added.
 4. [x] Zenodo release v1.0.0 done (2026-12-13): concept DOI 10.5281/zenodo.25149986 (in the note), version DOI 10.5281/zenodo.25149987.
 5. [ ] GitHub repository public (the note and Zenodo point to it).
 6. [ ] Compile with AASTeX v7 (Overleaf), check it fits and the figure is on one page with its caption.
