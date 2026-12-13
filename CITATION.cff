@@ -13,6 +13,7 @@ abstract: >-
 authors:
   - family-names: Kot
     given-names: Grzegorz
+    orcid: "https://orcid.org/0009-0002-3322-8805"
   - name: "Pale Blue Selfie contributors"
 version: 1.0.1
 doi: 10.5281/zenodo.25149986

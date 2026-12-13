@@ -4,7 +4,8 @@
   "description": "<p>Open, reproducible re-analysis of the three raw Voyager 1 narrow-angle frames of Earth taken on 14 February 1990 (the \"Pale Blue Dot\"), starting from the raw frames in NASA's Planetary Data System and NAIF SPICE geometry.</p><p>Contents: Python pipeline (<code>analysis/</code>), numerical results (<code>results/</code>), figures, full methods with every source and assumption (<code>docs/METHODS.md</code>), a technical write-up (<code>paper/</code>) and a short research note (<code>rnaas/</code>). Input data are downloaded by the pipeline and verified against SHA-256 checksums; they are not included.</p><p>Main results: phase angle 82.54 deg (56.5 % of Earth's disk sunlit); sub-spacecraft point 11.31 N, 116.09 E (geodetic) at the violet exposure; at most about 4.7e5 photons from Earth that the camera could register in the three frames (upper bound); probability that a given person outdoors under a clear sky on the sunlit side facing Voyager is \"in the picture\" of order 1 in 18 billion (order-of-magnitude estimate).</p><p>The analysis was carried out with AI assistance (Anthropic Claude) and checked by an independent technical review; responsibility for the content lies with the author(s).</p><p>Licence: CC BY 4.0 for all material (code, text, figures, results); see LICENSE.</p>",
   "creators": [
     {
-      "name": "Kot, Grzegorz"
+      "name": "Kot, Grzegorz",
+      "orcid": "0009-0002-3322-8805"
     },
     {
       "name": "Pale Blue Selfie contributors"
