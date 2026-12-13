@@ -15,6 +15,15 @@ authors:
     given-names: Grzegorz
   - name: "Pale Blue Selfie contributors"
 version: 1.0.0
+doi: 10.5281/zenodo.25149986
+date-released: "2026-12-13"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25149986
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: 10.5281/zenodo.25149987
+    description: "Version 1.0.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/grzeskot/pale-blue-selfie"
 keywords:

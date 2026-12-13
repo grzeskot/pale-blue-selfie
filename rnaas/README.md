@@ -30,7 +30,7 @@ order-of-magnitude estimates.
        if real people contributed.
 3. [ ] Replace `AUTHOR-EMAIL-PLACEHOLDER`; check the affiliation ("Independent researcher"); add your ORCID
        (`\author[orcid=0000-...]{Grzegorz Kot}` in AASTeX v7) if you have one.
-4. [ ] Zenodo release done (see `docs/RELEASE.md`); replace both `XXXXXXX` with the Zenodo **concept** DOI.
+4. [x] Zenodo release v1.0.0 done (2026-12-13): concept DOI 10.5281/zenodo.25149986 (in the note), version DOI 10.5281/zenodo.25149987.
 5. [ ] GitHub repository public (the note and Zenodo point to it).
 6. [ ] Compile with AASTeX v7 (Overleaf), check it fits and the figure is on one page with its caption.
        The draft was test-compiled only with AASTeX 6.3.1.

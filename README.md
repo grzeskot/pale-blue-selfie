@@ -1,5 +1,7 @@
 # Pale Blue Selfie
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25149986.svg)](https://doi.org/10.5281/zenodo.25149986)
+
 Were *you* in the Pale Blue Dot? An open, reproducible re-analysis of Voyager 1's famous 14 February 1990
 image of Earth, starting from the raw frames in NASA's Planetary Data System and NASA/JPL's SPICE geometry.
 
@@ -40,8 +42,8 @@ Population: GHS-POP R2023A © European Union, CC BY 4.0. Clouds: NOAA CDR GridSa
 ## How to cite
 
 Grzegorz Kot and the Pale Blue Selfie contributors (2026), *Pale Blue Selfie: an open re-analysis of Voyager 1's
-Pale Blue Dot image*, version 1.0.0, Zenodo, doi:10.5281/zenodo.XXXXXXX (DOI assigned at the first release; see
-`CITATION.cff`).
+Pale Blue Dot image*, version 1.0.0, Zenodo, doi:[10.5281/zenodo.25149986](https://doi.org/10.5281/zenodo.25149986) (all versions; version 1.0.0 is
+doi:[10.5281/zenodo.25149987](https://doi.org/10.5281/zenodo.25149987)). See also `CITATION.cff`.
 
 ## Licence
 
