@@ -53,6 +53,21 @@ Here is what we found.
 > All four? Then your chance of being in the picture was roughly **1 in 3 to 5 billion** in Australia or Japan,
 > and 1 in 20 billion or less near the sunrise line in China and South-East Asia (see the table in section 4).
 > Not great odds. But not zero.
+>
+> ### What if you were on the night side?
+>
+> Half of the planet was not facing Voyager at all: Europe, Africa, India and almost all of the Americas. There the
+> chance was **exactly zero**, because Earth itself was in the way. On the part that faced Voyager but was still in
+> darkness (for example Beijing, Bangkok or Singapore), your odds scale roughly with how brightly you were lit:
+>
+> | Lit by | Light on you | Compared with sunshine (~100,000 lux) | Rough odds of being in the picture |
+> |---|---|---|---|
+> | Moonlight (Moon 4 days past full, ~80 % lit) | ~0.1–0.2 lux | ~6 orders of magnitude less | ~1 in 10¹⁶–10¹⁷ |
+> | A street lamp | ~10–50 lux | ~3–4 orders of magnitude less | ~1 in 10¹³–10¹⁴ |
+> | Starlight only | ~0.0001 lux | ~9 orders of magnitude less | ~1 in 10¹⁹ |
+>
+> *A rough estimate from illuminance ratios alone, scaled from the daylight result of about 1 in 18 billion. It is
+> not part of the analysis and ignores the Moon's position, lamp spectra and geometry.*
 
 ## 1. Earth was more than half lit
 
