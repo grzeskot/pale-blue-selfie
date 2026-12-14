@@ -25,7 +25,7 @@ Voyager 1. The light left Earth 5 h 36 min 38 s earlier:
 
 To have been "in the picture" you had to be, at 23:12–23:18 UTC on 13 February 1990: (1) in daylight on the side of
 Earth facing Voyager (East Asia from Japan to the Philippines, eastern Indonesia, Australia, New Zealand, the western
-Pacific, Hawaii, Alaska; local time e.g. Tokyo 08:12–08:18, Sydney 10:12–10:18 on 14 Feb), (2) outdoors and (3) under a
+Pacific, Hawaii, part of Alaska; local time e.g. Tokyo 08:12–08:18, Sydney 10:12–10:18 on 14 Feb), (2) outdoors and (3) under a
 clear sky. Per-place odds: `results/probability.json`, `figures/probability_map.png`.
 
 Full method, sources and uncertainties: [`docs/METHODS.md`](docs/METHODS.md).

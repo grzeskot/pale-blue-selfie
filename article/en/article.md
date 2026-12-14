@@ -44,7 +44,7 @@ Here is what we found.
 > | Sydney, Melbourne (summer time) | Wed 14 Feb, 10:12–10:18 | yes |
 > | Auckland (summer time) | Wed 14 Feb, 12:12–12:18 | yes, Voyager low in the sky |
 > | Honolulu | **Tue 13 Feb**, 13:12–13:18 | yes, Voyager very low |
-> | Europe, Africa, India, the Americas (except Alaska and Hawaii) | | no: night, or Voyager below the horizon |
+> | Europe, Africa, India, the Americas (except Hawaii and part of Alaska) | | no: night, or Voyager below the horizon |
 >
 > **3. Outdoors.** Under a roof, the sunlight you reflected could not reach Voyager.
 >
