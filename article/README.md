@@ -52,7 +52,5 @@ reviewer. No number in the article goes beyond those results.
 ## Open points for the author
 
 * Author: Grzegorz Kot (confirmed). Still open: other contributors' names, author's role and quote, contact email/phone, credit line: placeholders `[...]`.
-* The repository has no licence file yet; the press release mentions "openly [LICENCE TO BE CHOSEN]".
-* `figures/earth_from_voyager.png` labels the centre as "11.23° N" (geocentric) while the text uses 11.31° N
-  (geodetic, the map/GPS value). Both are correct, but a reader will notice; suggest relabelling the figure.
+* `figures/earth_from_voyager.png` on `main` still labels the centre "11.23° N" (geocentric); the fix to 11.31° N is on branch `fix/render-geodetic-label`.
 * Links in "Find out more" were found by web search on 2026-12-12 and should be clicked once before publication.

@@ -42,6 +42,7 @@ Full method, sources and uncertainties: [`docs/METHODS.md`](docs/METHODS.md).
 | `docs/METHODS.md` | methods, assumptions, references |
 | `paper/` | technical write-up |
 | `rnaas/` | short research note (draft for Research Notes of the AAS) |
+| `article/` | popular article and press release (English draft; Polish and Spanish to follow) |
 
 ## Reproduce
 

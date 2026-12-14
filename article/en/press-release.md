@@ -19,7 +19,7 @@ Of the 5.3 billion people alive in 1990, about 1.05 billion were on the "good si
 
 The re-analysis also corrects several commonly repeated details: Voyager was 3.76 billion miles (6.06 billion km) from Earth, not "more than 4 billion miles" as in the 1990 caption; the green and blue exposure times are often swapped; and the date in the modern archive labels of these frames is wrong, which can derail any attempt to repeat the calculation.
 
-All data, code, assumptions and uncertainties are published openly [LICENCE TO BE CHOSEN] at **github.com/grzeskot/pale-blue-selfie**. Before publication, every result was recomputed by an independent reviewer using separate code and partly different inputs; the results agreed within 6 %.
+All data, code, assumptions and uncertainties are published under the CC BY 4.0 licence at **github.com/grzeskot/pale-blue-selfie**. Before publication, every result was recomputed by an independent reviewer using separate code and partly different inputs; the results agreed within 6 %.
 
 > "[QUOTE FROM AUTHOR, 1–2 sentences, e.g. why this question matters to you]"
 > — Grzegorz Kot, [ROLE]
@@ -42,7 +42,7 @@ All data, code, assumptions and uncertainties are published openly [LICENCE TO B
 * Map of the probability of being "in" the photo: `figures/probability_map.png`
 * Earth located in the raw Voyager frames: `figures/earth_detection.png`
 
-Voyager images: NASA/JPL-Caltech. Renderings and maps: [CREDIT LINE], [USAGE TERMS, depend on the licence].
+Voyager images: NASA/JPL-Caltech. Renderings and maps: [CREDIT LINE], free to use under CC BY 4.0 with credit.
 
 ### Contact
 
