@@ -56,9 +56,11 @@ Here is what we found.
 >
 > ### What if you were on the night side?
 >
-> Half of the planet was not facing Voyager at all: Europe, Africa, India and almost all of the Americas. There the
-> chance was **exactly zero**, because Earth itself was in the way. On the part that faced Voyager but was still in
-> darkness (for example Beijing, Bangkok or Singapore), your odds scale roughly with how brightly you were lit:
+> Half of the planet was not facing Voyager at all: almost all of the Americas, the Atlantic, western Europe and
+> western Africa. There the chance was **exactly zero**, because Earth itself was in the way. Surprisingly, a large
+> part of the night side *did* face Voyager: India, the Middle East, East Africa, eastern Europe (Voyager was 6° above
+> the horizon in Warsaw, at 00:12 local time), and Beijing, Bangkok or Singapore before sunrise. There your odds scale
+> roughly with how brightly you were lit:
 >
 > | Lit by | Light on you | Compared with sunshine (~100,000 lux) | Rough odds of being in the picture |
 > |---|---|---|---|
