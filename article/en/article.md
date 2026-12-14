@@ -16,6 +16,44 @@ We decided to find out. Not with a back-of-the-envelope guess, but by going back
 
 Here is what we found.
 
+> ## Were you in the Pale Blue Dot? A one-minute check
+>
+> **1. When.** Voyager's clock (*spacecraft event time*) says the three exposures were taken on 14 February 1990 at
+> 04:48, 04:51 and 04:54 UTC. But that is when the light *arrived* at Voyager. It had left Earth 5 hours 36 minutes
+> 38 seconds earlier. What counts on Earth is:
+>
+> | Frame | At Voyager (UTC, 14 Feb 1990) | Light left Earth (UTC, **13 Feb 1990**) | Exposure |
+> |---|---|---|---|
+> | Violet | 04:48:33 | **23:11:55** | 0.72 s |
+> | Green | 04:51:45 | **23:15:07** | 0.72 s |
+> | Blue | 04:54:57 | **23:18:19** | 0.48 s |
+>
+> Three snapshots, each under a second, in a six-minute window: **13 February 1990, 23:12–23:18 UTC**.
+>
+> **2. Where.** You must have been in daylight *and* on the side of Earth facing Voyager. In local time that was:
+>
+> | Place | Local time | On the "good side"? |
+> |---|---|---|
+> | Tokyo, Osaka, Seoul | Wed 14 Feb, 08:12–08:18 | yes |
+> | Shanghai, Taipei, Manila, Perth | Wed 14 Feb, 07:12–07:18 | yes, Sun low |
+> | Hong Kong | Wed 14 Feb, 07:12–07:18 | just risen |
+> | Beijing | Wed 14 Feb, 07:12–07:18 | no, a few minutes too early |
+> | Jakarta | Wed 14 Feb, 06:12–06:18 | just risen |
+> | Bangkok, Hanoi | Wed 14 Feb, 06:12–06:18 | no, still dark |
+> | Singapore, Kuala Lumpur | Wed 14 Feb, 07:12–07:18 | no, still dark |
+> | Sydney, Melbourne (summer time) | Wed 14 Feb, 10:12–10:18 | yes |
+> | Auckland (summer time) | Wed 14 Feb, 12:12–12:18 | yes, Voyager low in the sky |
+> | Honolulu | **Tue 13 Feb**, 13:12–13:18 | yes, Voyager very low |
+> | Europe, Africa, India, the Americas (except Alaska and Hawaii) | | no: night, or Voyager below the horizon |
+>
+> **3. Outdoors.** Under a roof, the sunlight you reflected could not reach Voyager.
+>
+> **4. Clear sky.** Thick cloud blocks most of the light, both ways.
+>
+> All four? Then your chance of being in the picture was roughly **1 in 3 to 5 billion** in Australia or Japan,
+> and 1 in 20 billion or less near the sunrise line in China and South-East Asia (see the table in section 4).
+> Not great odds. But not zero.
+
 ## 1. Earth was more than half lit
 
 The Pale Blue Dot is not one photograph but three, taken a few minutes apart through violet, blue and green filters and combined into a colour image. The raw frames still sit in NASA's Planetary Data System, and NASA's navigation team (NAIF) publishes Voyager's reconstructed path through space. Put the two together and you can tell exactly what Voyager was looking at.

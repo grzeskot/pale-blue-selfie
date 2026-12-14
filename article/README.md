@@ -39,6 +39,9 @@ reviewer. No number in the article goes beyond those results.
 | 0.06 people if all outdoors/clear → ≈ 1 in 18 chance | 0.057; 1 − e^−0.057 = 0.055 | METHODS §8 |
 | ≈ 0.005 realistic → ≈ 1 in 200 | 0.0055 (0.0024–0.013) | METHODS §8 |
 | Wednesday morning | | METHODS §7 |
+| "Were you in it?" box: Earth emission times 23:11:55 / 23:15:07 / 23:18:19 UTC, light time 5 h 36 min 38 s | 5.61062 h | `results/geometry.json` (`earth_emission_utc`, `light_time_h`) |
+| Local times in the box | UTC offsets valid in Feb 1990: JST/KST +9, CST/PHT/HKT/AWST/SGT/MYT +8, ICT/WIB +7, AEDT +11, NZDT +13, HST −10 | Time-zone arithmetic **[editor's inference]** |
+| "On the good side?" per place | Sun / Voyager elevation computed by the editor with a spherical Earth from the sub-solar and sub-spacecraft points in `geometry.json` (e.g. Tokyo 18.1°/57.6°, Beijing −0.3°, Hong Kong 2.8°, Bangkok −7.9°, Singapore −2.0°, Auckland 59.9°/16.9°, Honolulu 54.9°/7.7°, Seattle 18.6°/−11.6°); matches METHODS §8 values within 0.4° | **[editor's computation]**, quick check, not part of the pipeline |
 | Corrections (crescent, 4 bn miles, exposure swap, wrong 1979 label date) | | METHODS §2, §10 |
 | Horizons Illu% 56.49 %; "0.12 px" ≈ half diameter (Venus 0.11 vs 0.22 px); 1990 caption P36089 C source of "crescent" and ">4 bn mi"; PIA23645 ≈ 3.8 bn mi; Voyager 40.361 AU from Sun, 32.8° above ecliptic | | project file review-crescent/CRESCENT_CHECK.md |
 | Uncertainties ±30 % stat, ±20 % syst, ×2–3 person model | | METHODS §9 |
