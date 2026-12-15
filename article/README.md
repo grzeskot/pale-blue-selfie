@@ -40,7 +40,7 @@ reviewer. No number in the article goes beyond those results.
 | ≈ 0.005 realistic → ≈ 1 in 200 | 0.0055 (0.0024–0.013) | METHODS §8 |
 | Wednesday morning | | METHODS §7 |
 | "Were you in it?" box: Earth emission times 23:11:55 / 23:15:07 / 23:18:19 UTC, light time 5 h 36 min 38 s | 5.61062 h | `results/geometry.json` (`earth_emission_utc`, `light_time_h`) |
-| Night-side table: zero for the hemisphere not facing Voyager; night side facing Voyager incl. Warsaw (Voyager 5.8° up), Moscow 15.8°, Cairo 10.0°, Nairobi 10.2°, Mumbai 47.6°; not facing: Cape Town −12.6°, Seattle −11.6° | | **[editor's computation]**, spherical Earth, sub-spacecraft point from `geometry.json` |
+| Night-side table: zero for the hemisphere not facing Voyager; night side facing Voyager incl. Kraków (Voyager 4.8° up, Sun −53°), Moscow 15.8°, Cairo 10.0°, Nairobi 10.2°, Mumbai 47.6°; not facing: Cape Town −12.6°, Seattle −11.6° | | **[editor's computation]**, spherical Earth, sub-spacecraft point from `geometry.json` |
 | Moon 4 days past full, ~80 % lit | Full moon = total lunar eclipse 1990-02-09 ~19:11 UTC (en.wikipedia.org/wiki/February_1990_lunar_eclipse); 4.2 d later phase angle ≈ 51°, lit (1 + cos 51°)/2 ≈ 81 % | **[editor's computation]** |
 | Illuminance: sun ~1e5 lx, moonlight 0.1–0.2 lx, street lamp 10–50 lx, starlight ~1e-4 lx; odds = 5.4e-11 × ratio | | Typical textbook values; **rough estimate, not part of the analysis** (user approved as approximation 2026-12-14) |
 | Local times in the box | UTC offsets valid in Feb 1990: JST/KST +9, CST/PHT/HKT/AWST/SGT/MYT +8, ICT/WIB +7, AEDT +11, NZDT +13, HST −10 | Time-zone arithmetic **[editor's inference]** |
