@@ -113,7 +113,7 @@ Half a million photons. That is the whole of humanity's portrait.
 
 Now to the selfie question. Imagine you were standing outdoors somewhere on Earth's "good side", the part that was both in daylight and facing Voyager. Sunlight hits you and bounces off in all directions. A vanishingly small fraction heads towards Voyager. What are the odds that at least one of *your* photons is among the 470,000?
 
-To answer this we modelled a person as a simple standing figure with a realistic size and reflectivity, worked out how much sunlight they would scatter towards Voyager from every point on the planet, followed that light through the atmosphere, and fed it through the same camera model. Because people come in different sizes and clothes, and the air was more or less hazy, we ran the calculation 400 times with different assumptions and took the middle value.
+To answer this we modelled a person as a simple standing figure with a realistic size and reflectivity, placed this figure in turn on every half-degree square of the planet, worked out how much sunlight it would scatter towards Voyager from there, followed that light through the atmosphere, and fed it through the same camera model. Because people come in different sizes and clothes, and the air was more or less hazy, we ran the calculation 400 times with different assumptions and took the middle value.
 
 The answer, averaged over everyone living on the good side:
 
