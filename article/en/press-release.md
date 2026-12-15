@@ -8,7 +8,7 @@
 
 The project, called *Pale Blue Selfie*, started from the original raw images in NASA's Planetary Data System and NASA/JPL's spacecraft navigation data. It answers four questions:
 
-* **What did Earth look like?** According to NASA/JPL's Horizons ephemeris, 56.5 % of Earth's disk was sunlit, slightly more than half, like the Moon a day or two after first quarter, and not the thin crescent of the 1990 press caption. The lit side faced Asia, Australia and the Pacific.
+* **What did Earth look like?** According to NASA/JPL's Horizons ephemeris, 56.5 % of Earth's disk was sunlit, slightly more than half, like the Moon a day or two after first quarter, and not the thin crescent of the 1990 press caption. The sunlit part seen by Voyager covered East Asia, Australia and the western Pacific.
 * **Where is the centre of the dot?** At 11.31° N, 116.09° E, in the South China Sea west of Palawan (Philippines), just after sunrise local time. The light left Earth on the evening of 13 February UTC, which was already the morning of Valentine's Day in East Asia and Australia.
 * **How much light is in the picture?** At most about 470,000 photons from Earth were registered by Voyager's camera in the three colour frames that make up the image.
 * **Are you in it?** About 1 in 18 billion per person on the sunlit side facing Voyager, if outdoors under a clear sky (plausible range 1 in 9 to 34 billion). This is an order-of-magnitude estimate. The best odds, about 1 in 3 billion, were on the coast of south-east Australia. In Beijing the Sun had not yet risen.
