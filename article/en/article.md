@@ -134,7 +134,7 @@ The odds were not the same everywhere. Most people on the good side lived near t
 | Shanghai | about 1 in 21 billion |
 | Jakarta | about 1 in 100 billion |
 | Hong Kong | about 1 in 125 billion |
-| Beijing | zero: the Sun had not yet risen |
+| Beijing | near zero: the Sun had not yet risen, only twilight |
 
 Manila is a surprise. Voyager was almost directly overhead there, yet the odds are low. Seen from straight above, a standing person shows only the top of their head and shoulders, which is not much of a mirror.
 
