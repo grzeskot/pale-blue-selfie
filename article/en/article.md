@@ -85,7 +85,7 @@ You can check this with school geometry. Voyager was 40.48 AU from Earth but onl
 
 *Left: Earth as it would have looked to Voyager 1 if its camera could zoom in, rendered from the exact geometry, with real cloud cover from NOAA satellite archives. Right: the same Earth at true scale, inside a 5 × 5 pixel patch of the camera.*
 
-The sunlit part that Voyager saw covered East Asia and the western Pacific. Australia was in full daylight, as were Japan, the Philippines, Papua New Guinea and most of Indonesia. The line between night and day ran down through eastern China: the Sun had just risen in Shanghai, while in Beijing it was still a few minutes below the horizon.
+The sunlit part that Voyager saw covered East Asia and the western Pacific. Australia was in full daylight, as were Japan, the Philippines, Papua New Guinea and most of Indonesia. The line between night and day ran down through eastern China: the Sun had just risen in Shanghai, while Beijing was just before sunrise.
 
 ## 2. The centre of the dot is in the South China Sea
 
