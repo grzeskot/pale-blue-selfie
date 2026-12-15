@@ -54,6 +54,6 @@ reviewer. No number in the article goes beyond those results.
 
 ## Open points for the author
 
-* Author: Grzegorz Kot (confirmed). Still open: other contributors' names, author's role and quote, contact email/phone, credit line: placeholders `[...]`.
+* Author: Grzegorz Kot (confirmed). Sole author, with AI assistance; no other contributors. Still open: author's role and quote, contact email/phone, credit line: placeholders `[...]`.
 * `figures/earth_from_voyager.png` on `main` still labels the centre "11.23° N" (geocentric); the fix to 11.31° N is on branch `fix/render-geodetic-label`.
 * Links in "Find out more" were found by web search on 2026-12-12 and should be clicked once before publication.
