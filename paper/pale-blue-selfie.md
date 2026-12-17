@@ -300,6 +300,27 @@ transmitted diffusely with T_c ∈ U(0.2, 0.5).
 *Figure 4. Probability that a person standing outdoors under a clear sky is in the Pale Blue Dot, as a function of
 location (`figures/probability_map.png`).*
 
+**Definitions.** "Averaged over people" (population mean) is P̄_pop = Σᵢ Nᵢ Pᵢ / Σᵢ Nᵢ over the grid cells i of
+the good side, with Nᵢ the 1990 GHS-POP population of cell i and Pᵢ the probability for a person standing outdoors
+under a clear sky in that cell: the probability for a randomly chosen inhabitant of the good side, assumed to be
+outdoors. "Averaged over area" weights the same Pᵢ by cell area instead of population.
+
+**Sensitivity to the person's albedo** (`analysis/albedo_sensitivity.py`, `results/albedo_sensitivity.json`). The
+person's intensity, and therefore λ and P ≈ λ, is exactly proportional to ρ (checked numerically to 1e-10). With ρ
+fixed and the other parameters drawn as above (population mean, MC median and 68 % range):
+
+| ρ | P̄_pop | ≈ 1 in | Expected people, all outdoors, clear sky |
+|---|---|---|---|
+| 0.05 | 9.7 × 10⁻¹² (5.4 × 10⁻¹² – 1.7 × 10⁻¹¹) | 103 billion | 0.010 |
+| 0.10 | 1.9 × 10⁻¹¹ (1.1–3.4 × 10⁻¹¹) | 51 billion | 0.020 |
+| 0.20 | 3.9 × 10⁻¹¹ (2.2–6.9 × 10⁻¹¹) | 26 billion | 0.041 |
+| 0.30 | 5.8 × 10⁻¹¹ (3.3–10 × 10⁻¹¹) | 17 billion | 0.061 |
+| 0.50 | 9.7 × 10⁻¹¹ (5.4–17 × 10⁻¹¹) | 10 billion | 0.10 |
+| 0.80 | 1.6 × 10⁻¹⁰ (0.9–2.7 × 10⁻¹⁰) | 6 billion | 0.16 |
+
+Within the adopted range 0.1–0.5 the albedo is not the dominant uncertainty: at fixed ρ = 0.3 the 68 % range is still
+3.3–10 × 10⁻¹¹ (from aerosols, body size and throughput). Earth's own albedo does not enter λ (see above).
+
 ### 8.4 Interpretation
 
 The population average (1 in 18 billion) is three times lower than the area average (1 in 6 billion) because most
