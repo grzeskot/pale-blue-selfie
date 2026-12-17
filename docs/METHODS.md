@@ -243,7 +243,11 @@ camera could register (section 6) in the three Pale Blue Dot exposures?
   ~×2).
 * Expected photons from the person in frame k: λ_k = t_k A ∫ Φ☉(λ) T τ_opt τ_filt,k S_vid dλ · (I/E☉) / Δ², with
   Φ☉ the AM0 photon irradiance at Earth. λ = Σ_k λ_k (all three frames). P = 1 − exp(−λ) ≈ λ (Poisson).
-* Grid 0.5° × 0.5°, evaluated with the exact geometry of each frame.
+* Grid 0.5° × 0.5°, evaluated with the exact geometry of each frame. For each cell, z₀, z and Δφ come from the unit
+  vectors to the Sun and to Voyager in ITRF93 at the light-emission epoch (SPICE `spkpos` + `pxform`), with the local
+  vertical taken along the geocentric radius (spherical Earth; the effect of flattening is < 0.2°). No refraction:
+  a cell is on the good side when z₀ < 90° and z < 90° in the violet frame. Solar elevation = 90° − z₀ enters through
+  the lit area (sin z₀, cos z₀ terms), the air mass m(z₀) and the good-side mask.
 
 Note that λ does not depend on how bright Earth was measured to be: a brighter Earth means both more photons
 and a smaller share per person. The Earth photometry (sections 5–6) validates the photon budget; it is not an
@@ -286,6 +290,27 @@ clouds from the real GridSat-B1 field of that hour, per cell, with the same opac
 (population-weighted mean opacity 0.36); under cloud, sunlight in and reflected light out are each transmitted
 diffusely with T_c ∈ U(0.2, 0.5), so a cloudy cell is weighted by T_c². The outdoor fraction is a generic
 assumption, not a measurement.
+
+**Definitions.** "Averaged over people" (population mean) is P̄_pop = Σᵢ Nᵢ Pᵢ / Σᵢ Nᵢ over the grid cells i of
+the good side, with Nᵢ the 1990 GHS-POP population of cell i and Pᵢ the probability for a person standing outdoors
+under a clear sky in that cell: the probability for a randomly chosen inhabitant of the good side, assumed to be
+outdoors. "Averaged over area" weights the same Pᵢ by cell area instead of population.
+
+**Sensitivity to the person's albedo** (`analysis/albedo_sensitivity.py`, `results/albedo_sensitivity.json`). The
+person's intensity, and therefore λ and P ≈ λ, is exactly proportional to ρ (checked numerically to 1e-10). With ρ
+fixed and the other parameters drawn as above (population mean, MC median and 68 % range):
+
+| ρ | P̄_pop | ≈ 1 in | Expected people, all outdoors, clear sky |
+|---|---|---|---|
+| 0.05 | 9.7 × 10⁻¹² (5.4 × 10⁻¹² – 1.7 × 10⁻¹¹) | 103 billion | 0.010 |
+| 0.10 | 1.9 × 10⁻¹¹ (1.1–3.4 × 10⁻¹¹) | 51 billion | 0.020 |
+| 0.20 | 3.9 × 10⁻¹¹ (2.2–6.9 × 10⁻¹¹) | 26 billion | 0.041 |
+| 0.30 | 5.8 × 10⁻¹¹ (3.3–10 × 10⁻¹¹) | 17 billion | 0.061 |
+| 0.50 | 9.7 × 10⁻¹¹ (5.4–17 × 10⁻¹¹) | 10 billion | 0.10 |
+| 0.80 | 1.6 × 10⁻¹⁰ (0.9–2.7 × 10⁻¹⁰) | 6 billion | 0.16 |
+
+Within the adopted range 0.1–0.5 the albedo is not the dominant uncertainty: at fixed ρ = 0.3 the 68 % range is still
+3.3–10 × 10⁻¹¹ (from aerosols, body size and throughput). Earth's own albedo does not enter λ (see above).
 
 The population-weighted mean is lower than the area mean because most people on the good side lived close to
 the sunrise line (eastern China, Java, the Philippines), where the Sun was low and the light passed through a

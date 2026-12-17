@@ -1,0 +1,49 @@
+Response to the editor's comments (revision 1)
+
+Thank you for the helpful comments. The revised note addresses each of them as follows. The underlying code, the
+new sensitivity calculation and the full methods are in the public repository archived at
+doi:10.5281/zenodo.25149986.
+
+1. "The NASA captions I can find make no reference to a crescent; please revise or link to an actual statement."
+
+The statement is in the original 1990 JPL release caption of the Family Portrait (JPL Office of Public Information,
+caption P36089 C): "Earth was a crescent only 0.12 pixel in size." The NSSDCA copy is at
+https://nssdc.gsfc.nasa.gov/photo_gallery/caption/family_portraits.txt . NASA's Photojournal page for the image
+(PIA00452) repeats the same sentence:
+https://science.nasa.gov/photojournal/solar-system-portrait-earth-as-pale-blue-dot . The 2020 reprocessed version
+(PIA23645) no longer uses the word, which may be the caption you found. In the revised note I quote the sentence
+exactly, cite both captions with their URLs, and state the phase as given by JPL Horizons (illuminated fraction
+56.49 %), so the note no longer relies on a paraphrase.
+
+2. "Could you please define 'population mean probability'."
+
+The revised note defines it as P_bar = sum_i N_i P_i / sum_i N_i over the grid cells i of the region that was both
+sunlit and facing Voyager, where N_i is the 1990 population of cell i (GHS-POP) and P_i is the probability for a
+person standing outdoors under a clear sky in that cell. It is the probability for a randomly chosen inhabitant of
+that region, assumed to be outdoors. The "area mean" is now called the "area-weighted mean" to make the contrast
+clear.
+
+3. "I think if we're going to make the fun calculation, we should say how sensitive to albedo we are."
+
+I added a sensitivity calculation (new script analysis/albedo_sensitivity.py). The person's reflected intensity, and
+therefore the probability, is exactly proportional to the person's albedo rho. With rho fixed at 0.1, 0.3, 0.5 and
+0.8 (dark to white clothing) and all other parameters varied as before, the population-mean probability is about one
+in 51, 17, 10 and 6 billion. Within the adopted range (0.1-0.5) the albedo is not the dominant uncertainty: at fixed
+rho = 0.3 the 68 % range is still 3.3-10 x 10^-11, driven by aerosols and body size. Earth's own albedo does not enter
+the probability, because the person's photons are computed directly from the solar flux and the camera throughput.
+These points are now stated in the note.
+
+4. "It's not clear how your model includes the sun height; you need to add to the explanation of what you've done so
+someone could reproduce the work."
+
+The model section is rewritten so that it can be reproduced from the note alone. For each cell of a 0.5 degree grid
+and each frame, the directions to the Sun and to Voyager at the moment the light left Earth give the solar and
+spacecraft zenith angles z0 and z (solar elevation = 90 deg - z0) and their azimuth difference. The Sun's height enters
+in three ways, each now given explicitly: (i) only cells with z0 < 90 deg and z < 90 deg count; (ii) the person's
+radiant intensity towards Voyager is I = (rho E_sun / pi) [h r sin z0 sin z G(dphi) + a cos z0 cos z], with
+G(dphi) = [(pi - dphi) cos dphi + sin dphi] / 2 for the part of the cylinder that is both lit and seen; (iii) the
+atmospheric transmission along both slant paths is exp{-[tau_R + tau_a][m(z0) + m(z)]}, with the Kasten & Young air
+mass. The note also gives the formula for the expected number of registered photons, the parameter ranges of the
+Monte Carlo, and the name of the script that implements it.
+
+The numerical results are unchanged. The word count remains within the 1500-word limit.

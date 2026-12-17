@@ -3,6 +3,8 @@
 %%   <= 1500 words incl. title, headers, caption, acknowledgments and references;
 %%   abstract <= 150 words; one figure OR one table; no line numbers.
 %% Numbers: only from docs/METHODS.md and results/*.json (analysis v0.2.1, reviewed).
+%% Revision 1 (2026-12-17): answers to the editor's four comments (caption source, population mean,
+%% albedo sensitivity from results/albedo_sensitivity.json, solar-elevation method).
 %% Compile with AASTeX v7 (aastex701.cls, Version 7.0.1 2025/05/09); tested with that class.
 \documentclass{aastex701}
 
@@ -42,8 +44,9 @@ times above follow from the FDS count with partition~4.
 Geometry was computed with SPICE \citep{acton1996} using light-time and stellar-aberration corrections, and agrees
 with JPL Horizons to $<0.001^\circ$ in the sub-spacecraft point. Voyager was 40.477\,au (6.055 billion km) from
 Earth; the light left Earth on February 13 at 23:11:55--23:18:19\,UTC. The phase angle was $82.54^\circ$, so 56.5\%
-of the disk was sunlit, a slightly gibbous ``half Earth'' rather than the crescent of NASA's caption
-\citep{pia00452}; JPL Horizons \citep{giorgini1996} gives the same illuminated fraction (56.49\%). Earth's disk spanned $0.434''$, i.e., 0.231 pixel. The sub-spacecraft point moved from
+of the disk was sunlit, a slightly gibbous ``half Earth''. JPL Horizons \citep{giorgini1996} gives the same illuminated fraction (56.49\%).
+The original 1990 JPL release caption states that ``Earth was a crescent only 0.12 pixel in size''
+\citep{jpl1990}; NASA's Photojournal page for the image repeats this sentence \citep{pia00452}. Earth's disk spanned $0.434''$, i.e., 0.231 pixel. The sub-spacecraft point moved from
 $116.09^\circ$\,E (violet) to $114.49^\circ$\,E (blue) at $11.31^\circ$\,N geodetic, in the South China Sea west of
 Palawan, just after local sunrise.
 
@@ -72,23 +75,37 @@ efficiency ($\le1$) is not known.
 
 \section{Was anyone in the picture?}
 
-I model a standing person as a vertical Lambertian cylinder plus a horizontal top (head and shoulders), lit by
-direct sunlight and observed through the atmosphere (Rayleigh scattering after \citealt{bodhaine1999}, aerosols, and
-air mass after \citealt{kasten1989}). The expected number of registered photons reflected by that person in the
-three frames, $\lambda$, gives $P = 1-e^{-\lambda}\approx\lambda$. $\lambda$ uses the same throughput model as the
-photon count but not Earth's measured brightness. Values are medians and 68\% ranges of 400 Monte Carlo draws over
-albedo (0.1--0.5), body size and aerosol depth.
+I model a standing person as a vertical Lambertian cylinder (height $h$, radius $r$) plus a horizontal top (head and
+shoulders, area $a$), with albedo $\rho$, lit by direct sunlight. On a $0.5^\circ$ grid (spherical Earth, local
+vertical along the radius) and for each frame $k$, SPICE gives the directions to the Sun and to Voyager in the
+Earth-fixed frame at the moment the light left Earth; from them follow the solar and spacecraft zenith angles $z_0$
+and $z$ (the solar elevation is $90^\circ-z_0$) and their azimuth difference $\Delta\phi$. The Sun's height enters in
+three ways. (i) Only cells with $z_0<90^\circ$ and $z<90^\circ$ count (no refraction or twilight). (ii) The person's
+radiant intensity towards Voyager is $I=(\rho E_\odot/\pi)\,[hr\sin z_0\sin z\,G(\Delta\phi)+a\cos z_0\cos z]$, with
+$G(\Delta\phi)=[(\pi-\Delta\phi)\cos\Delta\phi+\sin\Delta\phi]/2$ the exact integral over the part of the cylinder that is
+both lit and seen. (iii) Both slant paths are attenuated, $T(\lambda)=\exp\{-[\tau_R(\lambda)+\tau_a(\lambda)]\,[m(z_0)+m(z)]\}$,
+with Rayleigh depth from \citet{bodhaine1999}, aerosol depth $\tau_a(550\,{\rm nm})\,(\lambda/550\,{\rm nm})^{-1.3}$ and air
+mass $m$ from \citet{kasten1989}. Diffuse skylight is neglected. The expected number of registered photons reflected
+by the person is $\mu=\sum_k t_k A\int\Phi_\odot(\lambda)\,T\,\tau_{\rm opt}\,\tau_k\,S_{\rm vid}\,d\lambda\,(I/E_\odot)/\Delta^2$, with
+the same aperture $A$, throughputs and distance $\Delta$ as the photon count (but not Earth's measured brightness),
+and $P=1-e^{-\mu}\approx\mu$. Values are medians and 68\% ranges of 400 Monte Carlo draws over
+$\rho\in[0.1,0.5]$, $h$, $r$, $a$, $\tau_a(550)\in[0.05,0.3]$ and the throughput (code: \texttt{analysis/probability.py}).
 
 On the part of Earth that was both sunlit and facing Voyager (27\% of the surface, $1.05\times10^9$ people in 1990;
-\citealt{schiavina2023}), the population-mean probability for a person outdoors under a clear sky is
-$5.4\times10^{-11}$ ($2.9\times10^{-11}$--$1.1\times10^{-10}$), about one in 18 billion (Figure~\ref{fig:map}). It is
-lower than the area mean ($1.6\times10^{-10}$) because most people lived near the sunrise line, where sunlight crossed
+\citealt{schiavina2023}), the population-mean probability, $\bar P=\sum_i N_iP_i/\sum_i N_i$ over grid cells $i$
+with 1990 population $N_i$, i.e.\ the probability for a randomly chosen inhabitant of that region assumed to be
+outdoors under a clear sky, is $5.4\times10^{-11}$ ($2.9\times10^{-11}$--$1.1\times10^{-10}$), about one in 18 billion
+(Figure~\ref{fig:map}). It is
+lower than the area-weighted mean ($1.6\times10^{-10}$) because most people lived near the sunrise line, where sunlight crossed
 much air. Sydney reaches $2.9\times10^{-10}$, Tokyo $2.0\times10^{-10}$, Manila and Shanghai $4.7\times10^{-11}$. If
 everyone had been outdoors under a clear sky, the expected number of people in the image would be 0.057
 (0.031--0.11). With the real cloud field of that hour \citep{knapp2011} and 5--30\% of people outdoors, it is 0.0055
 (0.0024--0.013): roughly a 0.5\% chance that anybody at all is in the Pale Blue Dot.
 
-These are order-of-magnitude estimates. The unknown quantum efficiency would lower them; diffuse skylight, which is
+$P$ is proportional to the person's albedo: with $\rho$ fixed at 0.1, 0.3, 0.5 and 0.8 (dark clothing to white
+clothing) $\bar P$ is one in 51, 17, 10 and 6 billion. Within the adopted range the albedo matters less than the other
+parameters: at fixed $\rho=0.3$ the 68\% range is still $3.3$--$10\times10^{-11}$. Earth's own albedo does not enter
+$\mu$. These are order-of-magnitude estimates. The unknown quantum efficiency would lower them; diffuse skylight, which is
 neglected, could raise them by up to a factor of two near sunrise.
 
 \begin{figure}[ht!]
@@ -117,10 +134,13 @@ directed the work and takes responsibility for the content.
 \bibitem[Danielson et al.(1981)]{danielson1981} Danielson, G.~E., Kupferman, P.~N., Johnson, T.~V., \& Soderblom,
   L.~A. 1981, JGR, 86, 8683
 \bibitem[Giorgini et al.(1996)]{giorgini1996} Giorgini, J.~D., et al. 1996, BAAS, 28, 1158
+\bibitem[JPL(1990)]{jpl1990} JPL 1990, Voyager caption P36089~C, Office of Public Information,
+  \url{https://nssdc.gsfc.nasa.gov/photo_gallery/caption/family_portraits.txt}
 \bibitem[Kasten \& Young(1989)]{kasten1989} Kasten, F., \& Young, A.~T. 1989, ApOpt, 28, 4735
 \bibitem[Knapp et al.(2011)]{knapp2011} Knapp, K.~R., et al. 2011, BAMS, 92, 893, doi:10.1175/2011BAMS3039.1
 \bibitem[Mallama \& Hilton(2018)]{mallama2018} Mallama, A., \& Hilton, J.~L. 2018, A\&C, 25, 10
-\bibitem[NASA/JPL(1996)]{pia00452} NASA/JPL 1996, Photojournal PIA00452
+\bibitem[NASA/JPL(1996)]{pia00452} NASA/JPL 1996, Photojournal PIA00452,
+  \url{https://science.nasa.gov/photojournal/solar-system-portrait-earth-as-pale-blue-dot}
 \bibitem[Robinson(2026)]{robinson2026} Robinson, T.~D. 2026, PSJ, 7, 12, doi:10.3847/PSJ/ae2ec6
 \bibitem[Schiavina et al.(2023)]{schiavina2023} Schiavina, M., Freire, S., Carioli, A., \& MacManus, K. 2023,
   GHS-POP R2023A, European Commission JRC
