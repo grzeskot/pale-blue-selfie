@@ -1,0 +1,97 @@
+{
+  "note": "Person albedo rho fixed per row; h, r, a_top, tau_a(550), throughput drawn as in probability.py (N=400). P is proportional to rho.",
+  "max_relative_deviation_from_linearity": 1.2168133167733686e-10,
+  "rows": {
+    "0.05": {
+      "population_mean_probability": {
+        "median": 9.731740565427164e-12,
+        "p16": 5.448829210683708e-12,
+        "p84": 1.7178720495405723e-11
+      },
+      "one_in_billion": 102.75654116310757,
+      "expected_people_everyone_outdoors_clear": {
+        "median": 0.010202668750528028,
+        "p16": 0.005712503240407417,
+        "p84": 0.018010015124651873
+      }
+    },
+    "0.10": {
+      "population_mean_probability": {
+        "median": 1.946348113061749e-11,
+        "p16": 1.0897658421269587e-11,
+        "p84": 3.4357440990265e-11
+      },
+      "one_in_billion": 51.37827058217897,
+      "expected_people_everyone_outdoors_clear": {
+        "median": 0.02040533750080776,
+        "p16": 0.011425006480712272,
+        "p84": 0.03602003024873085
+      }
+    },
+    "0.20": {
+      "population_mean_probability": {
+        "median": 3.892696226028765e-11,
+        "p16": 2.1795316842147873e-11,
+        "p84": 6.871488197834423e-11
+      },
+      "one_in_billion": 25.68913529171466,
+      "expected_people_everyone_outdoors_clear": {
+        "median": 0.04081067500062235,
+        "p16": 0.022850012961014302,
+        "p84": 0.07204006049517016
+      }
+    },
+    "0.30": {
+      "population_mean_probability": {
+        "median": 5.839044338901045e-11,
+        "p16": 3.269297526263483e-11,
+        "p84": 1.0307232296423769e-10
+      },
+      "one_in_billion": 17.12609019489323,
+      "expected_people_everyone_outdoors_clear": {
+        "median": 0.06121601249944374,
+        "p16": 0.03427501944090608,
+        "p84": 0.10806009073931792
+      }
+    },
+    "0.40": {
+      "population_mean_probability": {
+        "median": 7.785392451678595e-11,
+        "p16": 4.3590633682730507e-11,
+        "p84": 1.3742976394794537e-10
+      },
+      "one_in_billion": 12.844567646482508,
+      "expected_people_everyone_outdoors_clear": {
+        "median": 0.08162134999727197,
+        "p16": 0.045700025920387626,
+        "p84": 0.14408012098117418
+      }
+    },
+    "0.50": {
+      "population_mean_probability": {
+        "median": 9.731740564361407e-11,
+        "p16": 5.448829210243487e-11,
+        "p84": 1.717872049294673e-10
+      },
+      "one_in_billion": 10.275654117436078,
+      "expected_people_everyone_outdoors_clear": {
+        "median": 0.10202668749410701,
+        "p16": 0.05712503239945893,
+        "p84": 0.18010015122073886
+      }
+    },
+    "0.80": {
+      "population_mean_probability": {
+        "median": 1.5570784901841448e-10,
+        "p16": 8.71812673592001e-11,
+        "p84": 2.7485952786091853e-10
+      },
+      "one_in_billion": 6.422283823866432,
+      "expected_people_everyone_outdoors_clear": {
+        "median": 0.16324269997865304,
+        "p16": 0.09140005183421136,
+        "p84": 0.28816024192568374
+      }
+    }
+  }
+}
